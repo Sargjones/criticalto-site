@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CriticalTO — Toronto's critical infrastructure, sector by sector</title>
+<meta name="claude:search" content="Landing page for an independent civic-technology project that monitors critical infrastructure. A night skyline over a dark lake with glowing cyan lines for power, rail and a water intake, then large cards linking to five separate monitoring boards, a how-it-works strip, upcoming work and contact. Deep ink-blue night palette with an electric cyan accent.">
+<meta name="description" content="CriticalTO makes Toronto's critical infrastructure readable: live public data on energy, water, transit, health and supply, organised by Canada's ten sectors. Home of five monitoring boards.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Lake Ontario at night: one palette in every theme */
+:root{color-scheme:dark;--night:#060d1a;--deep:#0a1628;--panel:#0f1f38;--line:#1f3557;--ink:#eaf2fb;--mute:#9db0cb;--lake:#1d4f8f;--glow:#4fdcec;--glow-ink:#04202a;--warm:#ffd27a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--night);color:var(--ink);font:17px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;font-stretch:112%;line-height:1.05;margin:0 0 .45em;letter-spacing:-.01em}
+h2{font-size:clamp(30px,4vw,44px);font-weight:800}
+h3{font-size:22px;font-weight:750;line-height:1.15}
+p{margin:0 0 1em;max-width:66ch}
+a{color:var(--glow);text-underline-offset:.2em}
+a:focus-visible,button:focus-visible{outline:3px solid var(--glow);outline-offset:3px;border-radius:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,36px)}
+.band{padding:clamp(56px,8vw,104px) 0}
+.lede{font-size:clamp(18px,1.6vw,20px);color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:10;background:rgba(6,13,26,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px 28px;min-height:64px;flex-wrap:wrap}
+.mark{font:850 22px/1 Archivo,sans-serif;font-stretch:118%;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.mark b{color:var(--glow)}
+.top nav{margin-left:auto;display:flex;gap:4px 24px;flex-wrap:wrap}
+.top nav a{color:var(--mute);text-decoration:none;font-weight:500;font-size:15.5px;padding:10px 0}
+.top nav a:hover{color:var(--ink)}
+</style>
+<header class="top"><div class="wrap">
+  <a class="mark" href="./">Critical<b>TO</b></a>
+  <nav aria-label="Main">
+    <a href="#boards">Boards</a>
+    <a href="#how">How it works</a>
+    <a href="#next">What's next</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</div></header>
+
+<style>
+.hero{position:relative;background:linear-gradient(180deg,#040a15 0%,#0a1a33 58%,#0d2242 100%);overflow:hidden}
+.hero .copy{position:relative;z-index:2;padding-top:clamp(48px,8vw,96px)}
+.hero h1{font-size:clamp(40px,6.4vw,78px);font-weight:850;font-stretch:115%;max-width:15ch;margin-bottom:.35em}
+.hero h1 em{font-style:normal;color:var(--glow)}
+.hero .lede{max-width:56ch;color:#c2d2e8}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:999px;font:650 16px "IBM Plex Sans",sans-serif;text-decoration:none}
+.btn.on{background:var(--glow);color:var(--glow-ink)}
+.btn.on:hover{background:#7fe8f3}
+.btn.off{border:1.5px solid #3a5a86;color:var(--ink)}
+.btn.off:hover{border-color:var(--glow)}
+.city{display:block;width:100%;height:clamp(240px,34vw,440px);margin-top:clamp(8px,2vw,24px)}
+.city text{font:600 13px "IBM Plex Sans",sans-serif;fill:#bfe9f0}
+</style>
+<section class="hero">
+  <div class="wrap copy">
+    <h1>Toronto's critical infrastructure, <em>sector by sector.</em></h1>
+    <p class="lede">CriticalTO watches the systems a city of three million runs on: the power grid, gas pipelines, water plants, transit, hospitals and supply chains. It combines live public data with plain-language analysis, so residents can see what is normal, what is under strain and why it matters.</p>
+    <div class="ctas">
+      <a class="btn on" href="https://data.criticalto.ca">Open the Toronto board</a>
+      <a class="btn off" href="#boards">See all five boards</a>
+    </div>
+  </div>
+  <svg class="city" viewBox="0 0 1200 440" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Night skyline of Toronto over Lake Ontario, with glowing lines marking the power grid, the rail corridor and a water intake pipe out into the lake">
+    <defs>
+      <linearGradient id="lk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d2242"/><stop offset="1" stop-color="#050b16"/></linearGradient>
+      <filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    </defs>
+    <g id="stars" fill="#cfe3ff" opacity=".7"></g>
+    <!-- power grid: pylons on the left -->
+    <g stroke="#2b4a74" stroke-width="2" fill="none">
+      <path d="M60 300 L80 190 L100 300 M66 250 H94 M70 222 H90"/>
+      <path d="M210 300 L230 200 L250 300 M216 254 H244 M220 228 H240"/>
+    </g>
+    <path d="M0 214 Q70 200 80 192 Q150 214 230 202 Q300 196 360 230" stroke="var(--glow)" stroke-width="2.5" fill="none" filter="url(#gl)"/>
+    <text x="110" y="182">Power grid</text>
+    <!-- skyline -->
+    <g fill="#0b1830" id="towers">
+      <rect x="330" y="236" width="44" height="80"/><rect x="380" y="200" width="36" height="116"/><rect x="420" y="168" width="50" height="148"/>
+      <rect x="476" y="214" width="30" height="102"/>
+      <!-- CN Tower -->
+      <path d="M560 316 L566 120 L563 96 L570 92 L572 40 L575 40 L577 92 L584 96 L581 120 L587 316Z"/>
+      <ellipse cx="573.5" cy="108" rx="16" ry="9"/>
+      <rect x="600" y="150" width="46" height="166"/><rect x="652" y="122" width="40" height="194"/><rect x="698" y="176" width="54" height="140"/>
+      <rect x="758" y="140" width="34" height="176"/><rect x="798" y="196" width="48" height="120"/><rect x="852" y="226" width="40" height="90"/>
+      <rect x="898" y="248" width="60" height="68"/>
+    </g>
+    <circle cx="573.5" cy="41" r="3" fill="#ff5a5a"/>
+    <g id="win" fill="var(--warm)"></g>
+    <!-- shoreline + lake -->
+    <rect x="0" y="316" width="1200" height="124" fill="url(#lk)"/>
+    <g id="refl" stroke="#2e5f99" stroke-width="2" opacity=".45"></g>
+    <!-- rail corridor along the shore -->
+    <path d="M0 310 Q300 300 600 312 T1200 296" stroke="var(--glow)" stroke-width="2.5" fill="none" stroke-dasharray="14 8" filter="url(#gl)"/>
+    <text x="960" y="288">Rail corridor</text>
+    <!-- water intake pipe out into the lake -->
+    <path d="M1040 318 Q1060 370 1120 404" stroke="var(--glow)" stroke-width="2.5" fill="none" stroke-dasharray="4 6" filter="url(#gl)"/>
+    <circle cx="1120" cy="404" r="6" fill="var(--glow)" filter="url(#gl)"/>
+    <text x="930" y="420">Lake Ontario water intake</text>
+    <!-- gas line arriving from the west, underground -->
+    <path d="M0 340 Q180 350 330 334" stroke="var(--warm)" stroke-width="2" fill="none" stroke-dasharray="2 6" opacity=".9"/>
+    <text x="40" y="368" style="fill:#ffe2a8">Gas supply from the west</text>
+  </svg>
+</section>
+
+<style>
+.boards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:36px}
+.card{grid-column:span 2;display:flex;flex-direction:column;gap:10px;padding:26px 24px 22px;background:var(--panel);border:1px solid var(--line);border-radius:14px;color:var(--ink);text-decoration:none;transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--glow);transform:translateY(-2px)}
+.card.big{grid-column:span 6;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:12px 40px;padding:34px 34px 30px;background:linear-gradient(120deg,#11284a,#0f1f38 60%);border-color:#2a4c7a}
+.card.half{grid-column:span 3}
+.card p{color:var(--mute);margin:0;font-size:16px}
+.card .where{margin-top:auto;padding-top:12px;font-weight:600;color:var(--glow);font-size:15px}
+.card.big h3{font-size:clamp(26px,3vw,34px)}
+.facts{list-style:none;margin:0;padding:0;display:grid;gap:10px;align-content:start}
+.facts li{padding:10px 14px;border-left:3px solid var(--glow);background:rgba(79,220,236,.06);border-radius:0 8px 8px 0;font-size:15.5px;color:#d3e2f3}
+.facts b{font:800 20px Archivo,sans-serif;color:var(--ink);margin-right:6px}
+.scope{font-size:14px;color:var(--mute);font-weight:500}
+@media(max-width:900px){.card,.card.half{grid-column:span 3}.card.big{grid-column:span 6;grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.card,.card.half,.card.big{grid-column:span 6}}
+</style>
+<section class="band" id="boards" style="background:var(--deep)">
+  <div class="wrap">
+    <h2>Five boards, one approach</h2>
+    <p class="lede">Each board is its own live tool, built on public data and updated automatically. Start with Toronto, then follow the supply chains outward.</p>
+    <div class="boards">
+      <a class="card big" href="https://data.criticalto.ca">
+        <div>
+          <span class="scope">Toronto</span>
+          <h3>Toronto Infrastructure Intelligence</h3>
+          <p>The flagship board. Energy, water, transit, health, finance, food and public safety in one view, with each reading marked normal, watch or alert and linked to its source.</p>
+          <span class="where">data.criticalto.ca →</span>
+        </div>
+        <ul class="facts">
+          <li><b>60</b>indicators across seven sectors</li>
+          <li><b>6 h</b>between automatic updates</li>
+          <li><b>Weekly</b>snapshots saved since March 2026</li>
+        </ul>
+      </a>
+      <a class="card half" href="https://global.criticalto.ca">
+        <span class="scope">Global</span>
+        <h3>CSI Global</h3>
+        <p>Community Supply Chain Intelligence: early warning of energy, food and water shocks for vulnerable communities, from shipping chokepoints and crude prices to river anomalies and currency stress.</p>
+        <span class="where">global.criticalto.ca →</span>
+      </a>
+      <a class="card half" href="https://fuel.criticalto.ca">
+        <span class="scope">Global</span>
+        <h3>Global Refinery Intelligence</h3>
+        <p>Refinery capacity, closures and war damage worldwide, and the nine steps from crude oil to the pump that decide what Toronto pays for fuel.</p>
+        <span class="where">fuel.criticalto.ca →</span>
+      </a>
+      <a class="card" href="https://waterwatch.criticalto.ca">
+        <span class="scope">Canada and New York</span>
+        <h3>WaterWatch</h3>
+        <p>Where nine Canadian cities and New York get their water, how much is in storage, river flows into each system, and any watering restrictions in force.</p>
+        <span class="where">waterwatch.criticalto.ca →</span>
+      </a>
+      <a class="card" href="https://pei.criticalto.ca">
+        <span class="scope">Prince Edward Island</span>
+        <h3>PEI Infrastructure Intelligence</h3>
+        <p>What is at stake for Island energy, health and housing, read through the same sector framework.</p>
+        <span class="where">pei.criticalto.ca →</span>
+      </a>
+      <div class="card" style="border-style:dashed;background:transparent">
+        <span class="scope">Coming next</span>
+        <h3>How Toronto compares</h3>
+        <p>Toronto beside the world's largest cities, one sector at a time, opening with New York.</p>
+        <a class="where" href="#next" style="text-decoration:none">What's next →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.steps{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
+.steps li{padding:24px 24px 8px 0;border-right:1px solid var(--line);padding-left:24px}
+.steps li:first-child{padding-left:0}.steps li:last-child{border-right:0}
+.steps h3{color:var(--glow);font-size:20px}
+.steps p{color:var(--mute);font-size:16px}
+.ten{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 0;padding:0;list-style:none}
+.ten li{padding:7px 14px;border:1px solid var(--line);border-radius:999px;font-size:14.5px;color:#cfdcef}
+.ten li.off{color:#6f84a3;border-style:dashed}
+@media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps li{border-right:0;padding-left:0;border-bottom:1px solid var(--line)}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="how">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p class="lede">CriticalTO is an independent infrastructure intelligence project. It does not estimate or sensationalize. It reads what public sources publish and says plainly what the numbers show.</p>
+    <ol class="steps">
+      <li><h3>Ten sectors</h3><p>Readings are sorted by Public Safety Canada's ten critical infrastructure sectors, so any city can be compared on the same terms.</p></li>
+      <li><h3>Public sources</h3><p>The IESO, Toronto Water, the TTC, Metrolinx, the Public Health Agency of Canada, Statistics Canada, the Bank of Canada and more. Every reading links back.</p></li>
+      <li><h3>Every six hours</h3><p>Automated scrapers refresh the boards around the clock. Sources that only publish PDF reports are entered by hand and marked as manual.</p></li>
+      <li><h3>Flagged, not guessed</h3><p>When a source fails or returns something unreliable, the reading is flagged as an error rather than filled in.</p></li>
+    </ol>
+    <ul class="ten" aria-label="The ten sectors">
+      <li>Energy and utilities</li><li>Water</li><li>Transportation</li><li>Health</li><li>Finance</li><li>Food</li><li>Safety</li>
+      <li class="off">Information and communication technology</li><li class="off">Government</li><li class="off">Manufacturing</li>
+    </ul>
+    <p class="scope" style="margin-top:12px">Dashed sectors are not yet tracked in Toronto.</p>
+  </div>
+</section>
+
+<style>
+.next{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.next article{padding:30px;border-radius:14px;background:var(--panel);border:1px solid var(--line)}
+.next .tag{display:block;font-size:14px;color:var(--glow);font-weight:600;margin-bottom:8px}
+@media(max-width:800px){.next{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="next" style="background:var(--deep)">
+  <div class="wrap">
+    <h2>What's next</h2>
+    <div class="next">
+      <article>
+        <span class="tag">New series</span>
+        <h3>How Toronto compares</h3>
+        <p>A weekly look at Toronto beside the world's largest cities, one sector at a time. The pilot covers water and energy and opens with New York City: what each city runs, what it costs, and what a resident can actually see.</p>
+      </article>
+      <article id="brief">
+        <span class="tag">Returning soon</span>
+        <h3>The weekly brief</h3>
+        <p>A short Monday read on what moved in Toronto's infrastructure last week and what to watch next, connecting signals across sectors in plain language.</p>
+        <p style="margin:0;color:var(--mute)">To be added to the first send, write to <a href="mailto:info@criticalto.ca">info@criticalto.ca</a>.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:24px}
+.contact .addr{font:800 clamp(26px,3.6vw,42px)/1.1 Archivo,sans-serif;font-stretch:112%;color:var(--glow);text-decoration:none;overflow-wrap:anywhere}
+.contact .addr:hover{text-decoration:underline}
+footer{border-top:1px solid var(--line);padding:32px 0 48px;font-size:14.5px;color:var(--mute)}
+footer p{max-width:86ch;margin:.35em 0}
+</style>
+<section class="band" id="contact">
+  <div class="wrap contact">
+    <div>
+      <h2>Have a tip, a data source or a question?</h2>
+      <p class="lede" style="margin:0">Corrections and new sources are always welcome.</p>
+    </div>
+    <a class="addr" href="mailto:info@criticalto.ca">info@criticalto.ca</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><strong style="color:var(--ink)">CriticalTO</strong> is an independent civic-technology project. It is not affiliated with the City of Toronto, Toronto Water, Toronto Hydro, the TTC, Metrolinx or any government.</p>
+    <p>Board readings come from public sources and are often provisional. Do not use them for decisions about personal or public safety. In an emergency, call 911.</p>
+  </div>
+</footer>
+
+<script>
+{
+  // Decorative stars, lit windows and lake reflections, drawn once
+  const NS = 'http://www.w3.org/2000/svg';
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const add = (g, tag, a) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); g.appendChild(e); };
+  const stars = document.getElementById('stars');
+  for (let i = 0; i < 70; i++) add(stars, 'circle', {cx: rnd() * 1200, cy: rnd() * 150, r: rnd() < .15 ? 1.6 : .9});
+  const win = document.getElementById('win');
+  for (const t of document.querySelectorAll('#towers rect')) {
+    const x = +t.getAttribute('x'), y = +t.getAttribute('y'), w = +t.getAttribute('width'), h = +t.getAttribute('height');
+    for (let yy = y + 8; yy < y + h - 6; yy += 11) for (let xx = x + 6; xx < x + w - 6; xx += 9)
+      if (rnd() < .22) add(win, 'rect', {x: xx, y: yy, width: 3.5, height: 5, opacity: (.45 + rnd() * .5).toFixed(2)});
+  }
+  const refl = document.getElementById('refl');
+  for (let i = 0; i < 26; i++) { const x = 320 + rnd() * 660, y = 326 + rnd() * 100, w = 10 + rnd() * 50; add(refl, 'line', {x1: x, y1: y, x2: x + w, y2: y}); }
+}
+</script>
+</body>
+</html>
