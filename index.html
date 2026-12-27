@@ -52,10 +52,11 @@ button{font:600 16px Figtree,sans-serif;min-height:44px;padding:0 20px;border-ra
 @media(max-width:999px){.orb .w{display:block;min-height:0}.orb .say{padding:14px 0 0}.orb h1{max-width:11ch}.orb .lede{max-width:34ch}.gap{height:min(96vw,560px)}#globe{z-index:0}.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.route{padding-top:18px;align-items:start}}
 @media(max-width:560px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.cards b{font-size:20px}.cards button{padding:10px 13px}.route p{min-height:6.2em}}
 .route button{flex:none}@media(min-width:1000px){.gap{display:none}}
+@media(min-width:640px) and (max-width:999px){.orb .w{display:grid;grid-template:auto auto auto auto/minmax(0,1fr) 208px;column-gap:20px}.orb .say,.orb .route{grid-column:1/-1}.orb h1{max-width:none;font-size:clamp(40px,6.4vw,58px)}.orb .lede{max-width:none}.gap{height:auto;min-height:min(58vw,520px);margin-top:14px}.cards{grid-template-columns:minmax(0,1fr);margin-top:14px}.cards b{font-size:20px}.cards button{padding:9px 14px 10px}}
 .hero.city{height:clamp(560px,82svh,780px)}.hero.city::before{content:"";position:absolute;inset:0 0 auto;height:34%;background:linear-gradient(#050d1c,#050d1c00);z-index:1;pointer-events:none}.hero.city .w{z-index:2}.hero.city h2{padding-top:clamp(40px,7vh,84px);max-width:12ch}
 </style>
 <section class="orb"><canvas id="globe" role="img" aria-label="A see-through globe with lit cities. Glowing lines run to Toronto from the places that supply it."></canvas><div class="w">
-<header><a class="mark" href="#">CriticalTO</a><nav aria-label="Main"><a href="#now">Right now</a><a href="#sectors">Sectors</a><a href="#record" class="x">The record</a><a href="#boards" class="x">Boards</a><a href="#about">About</a></nav></header>
+<header><a class="mark" href="#">CriticalTO</a><nav aria-label="Main"><a href="#now">Right now</a><a href="#sectors" class="x">Sectors</a><a href="risk.html">Risk</a><a href="brief-2026-12-28.html">Brief</a><a href="#boards" class="x">Boards</a><a href="#about" class="x">About</a></nav></header>
 <div class="say"><h1>What keeps Toronto running</h1><p class="lede">Most of it comes from somewhere else. Pick a system to see where, and how it is doing today.</p></div><div class="gap"></div>
 <div class="cards" id="cards" role="group" aria-label="Choose a system"></div>
 <div class="route"><p id="route"></p><button id="hold" aria-pressed="false">Pause</button></div></div></section>
@@ -119,7 +120,7 @@ button{font:600 16px Figtree,sans-serif;min-height:44px;padding:0 20px;border-ra
 .last .two{align-items:end}.last a.big{display:inline-block;margin-top:24px;font:500 clamp(25px,3.4vw,44px) Jost,sans-serif;color:var(--glow);text-underline-offset:.18em;text-decoration-thickness:2px}
 footer{border-top:1px solid var(--line);padding-block:28px 44px;font-size:15px;color:var(--mute)}footer p{max-width:90ch}
 </style>
-<section class="band last"><div class="w two"><div><h2>The Monday brief</h2><p style="margin-top:20px" class="mute">What moved in Toronto's systems last week, and what to watch next. Write to be added to the first issue.</p></div><div><a class="big" href="mailto:info@criticalto.ca">info@criticalto.ca</a></div></div></section>
+<section class="band last"><div class="w two"><div><h2>The Monday brief</h2><p style="margin-top:20px" class="mute">This week: <a href="brief-2026-12-28.html" style="color:var(--ink)">CN’s contract ends Thursday, and what that means for Toronto</a>. To get the brief by email, write to us.</p></div><div><a class="big" href="mailto:info@criticalto.ca">info@criticalto.ca</a></div></div></section>
 <footer><div class="w"><p>Readings come from public sources and are often provisional. Do not use them for decisions about personal safety. In an emergency, call 911.</p><p>Globe routes are simplified and show typical supply, not live movements. Map data: Natural Earth, City of Toronto open data (neighbourhoods).</p></div></footer>
 
 <script>
@@ -260,10 +261,10 @@ function setHold(h){hold=h;$('hold').textContent=h?'Play':'Pause';$('hold').setA
 $('cards').onclick=e=>{const b=e.target.closest('button');if(b){setHold(true);pick(+b.id.slice(1))}};$('hold').onclick=()=>setHold(!hold);
 gc.onpointerdown=e=>{drag=[e.clientX,e.clientY,...cam];gc.setPointerCapture(e.pointerId);setHold(true)};gc.onpointermove=e=>{if(!drag)return;const k=.28/cam[2];cam[0]=aim[0]=drag[2]-(e.clientX-drag[0])*k;cam[1]=aim[1]=Math.max(-70,Math.min(80,drag[3]+(e.clientY-drag[1])*k));if(still)globe(0)};gc.onpointerup=gc.onpointercancel=()=>drag=null;
 function globe(t){if(!gW)return;const c=x2,wide=innerWidth>=1000,gap=document.querySelector('.gap'),z=cam[2];
-let cx=gW*.565,cy=gH*.5,R=Math.min(gH*.405,gW*.285);if(!wide){const a=gc.getBoundingClientRect(),b=gap.getBoundingClientRect();cx=gW/2;cy=b.top-a.top+b.height/2;R=Math.min(b.height*.46,gW*.46)}
+let cx=gW*.565,cy=gH*.5,R=Math.min(gH*.405,gW*.285);if(!wide){const a=gc.getBoundingClientRect(),b=gap.getBoundingClientRect();cx=b.left-a.left+b.width/2;cy=b.top-a.top+b.height/2;R=Math.min(b.height*.47,b.width*.5)}
 c.clearRect(0,0,gW,gH);
 c.fillStyle='rgba(205,228,250,.5)';for(const p of stars){const k=p[2]>.88?1.8:1;c.globalAlpha=.25+p[2]*.6;c.fillRect(p[0]*gW,p[1]/.6*gH,k,k)}c.globalAlpha=1;
-let q=c.createRadialGradient(cx,cy,R*.94,cx,cy,R*1.3);q.addColorStop(0,'rgba(95,225,245,.36)');q.addColorStop(.25,'rgba(60,160,225,.13)');q.addColorStop(1,'rgba(60,150,220,0)');c.fillStyle=q;c.beginPath();c.arc(cx,cy,R*1.32,0,7);c.arc(cx,cy,R,0,7,true);c.fill();
+let q=c.createRadialGradient(cx,cy,R*.94,cx,cy,R*1.3);q.addColorStop(0,'rgba(95,225,245,.36)');q.addColorStop(.25,'rgba(60,160,225,.13)');q.addColorStop(1,'rgba(60,150,220,0)');c.fillStyle=q;c.beginPath();c.arc(cx,cy,R*1.32,0,Math.PI*2);c.moveTo(cx+R,cy);c.arc(cx,cy,R,0,Math.PI*2,true);c.fill();
 const lo=cam[0]*rad,la=cam[1]*rad,cl=Math.cos(lo),sl=Math.sin(lo),cp=Math.cos(la),sp=Math.sin(la),lift=Math.sqrt(z);
 const P=(X,Y,Z)=>{const e=cl*X+sl*Y,x=(cl*Y-sl*X)*z,y=(cp*Z-sp*e)*z,d=sp*Z+cp*e,m=Math.hypot(x,y,d),h=1+(Math.hypot(X,Y,Z)-1)*lift,k=R*h/m;return[cx+x*k,cy-y*k,d/m]};
 const lines=(set,front)=>{c.beginPath();for(const a of set){let on=false;for(let i=0;i<a.length;i+=3){const p=P(a[i],a[i+1],a[i+2]);if((p[2]>0)===front){on?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]);on=true}else on=false}}};
@@ -290,7 +291,7 @@ if(on){c.strokeStyle=`rgba(${col},.22)`;c.lineWidth=7;c.stroke()}c.strokeStyle=`
 if(on){if(!still)for(let k=0;k<3;k++){const u=((t*.16+k/3)%1)*48,j=Math.floor(u),m=u-j,p=a[j],n=a[Math.min(48,j+1)];if(p[2]>0&&inside(p)){c.fillStyle='#fff';c.beginPath();c.arc(p[0]+(n[0]-p[0])*m,p[1]+(n[1]-p[1])*m,2.6,0,7);c.fill()}}
 const p=a[0];if(p[2]>0&&inside(p)){c.fillStyle=`rgb(${col})`;c.beginPath();c.arc(p[0],p[1],4,0,7);c.fill();labels.push([f[0],p[0],p[1]])}}}});
 const h=P(...vec(...TO));if(h[2]>0){const u=still?.4:(t*.5)%1;c.strokeStyle=`rgba(255,255,255,${1-u})`;c.lineWidth=1.5;c.beginPath();c.arc(h[0],h[1],5+u*20,0,7);c.stroke();c.fillStyle='#fff';c.beginPath();c.arc(h[0],h[1],4.5,0,7);c.fill()}
-const boxes=[],edge=$('cards').getBoundingClientRect().left-gc.getBoundingClientRect().left-6;const put=(tx,px,py,home)=>{c.font=(home?'600 16px':'500 14px')+' Figtree,sans-serif';const w=c.measureText(tx).width;for(const[dx,dy]of[[11,5],[-w-11,5],[-w/2,-13],[-w/2,24],[11,22],[-w-11,-12],[11,-12],[14,-26]]){const b=[px+dx-3,py+dy-14,w+6,19];if(b[0]<4||b[0]+b[2]>gW-4||(wide&&b[0]+b[2]>edge)||boxes.some(o=>b[0]<o[0]+o[2]&&b[0]+b[2]>o[0]&&b[1]<o[1]+o[3]&&b[1]+b[3]>o[1]))continue;boxes.push(b);c.lineWidth=4;c.strokeStyle='rgba(5,16,36,.9)';c.lineJoin='round';c.strokeText(tx,px+dx,py+dy);c.fillStyle='#fff';c.fillText(tx,px+dx,py+dy);break}};
+const boxes=[],edge=$('cards').getBoundingClientRect().left-gc.getBoundingClientRect().left-6;const put=(tx,px,py,home)=>{c.font=(home?'600 16px':'500 14px')+' Figtree,sans-serif';const w=c.measureText(tx).width;for(const[dx,dy]of[[11,5],[-w-11,5],[-w/2,-13],[-w/2,24],[11,22],[-w-11,-12],[11,-12],[14,-26]]){const b=[px+dx-3,py+dy-14,w+6,19];if(b[0]<4||b[0]+b[2]>gW-4||(innerWidth>=640&&b[0]+b[2]>edge)||boxes.some(o=>b[0]<o[0]+o[2]&&b[0]+b[2]>o[0]&&b[1]<o[1]+o[3]&&b[1]+b[3]>o[1]))continue;boxes.push(b);c.lineWidth=4;c.strokeStyle='rgba(5,16,36,.9)';c.lineJoin='round';c.strokeText(tx,px+dx,py+dy);c.fillStyle='#fff';c.fillText(tx,px+dx,py+dy);break}};
 if(h[2]>0)put('Toronto',h[0],h[1],true);labels.forEach(l=>put(...l))}
 function size(){const d=Math.min(devicePixelRatio||1,2);gW=gc.clientWidth;gH=gc.clientHeight;gc.width=gW*d;gc.height=gH*d;x2.setTransform(d,0,0,d,0,0);globe(0)}
 showNow(SNAP,false);showRecord(HIST);new ResizeObserver(size).observe(gc);
