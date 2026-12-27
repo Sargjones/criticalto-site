@@ -1,288 +1,198 @@
 <!DOCTYPE html>
-<html lang="en-CA">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CriticalTO — Toronto's critical infrastructure, sector by sector</title>
-<meta name="claude:search" content="Landing page for an independent civic-technology project that monitors critical infrastructure. A night skyline over a dark lake with glowing cyan lines for power, rail and a water intake, then large cards linking to five separate monitoring boards, a how-it-works strip, upcoming work and contact. Deep ink-blue night palette with an electric cyan accent.">
-<meta name="description" content="CriticalTO makes Toronto's critical infrastructure readable: live public data on energy, water, transit, health and supply, organised by Canada's ten sectors. Home of five monitoring boards.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CriticalTO: what keeps Toronto running</title>
+<meta name="description" content="CriticalTO shows the systems Toronto runs on, from public data: power, gas, water, transit, health and supply.">
+<meta property="og:title" content="CriticalTO: what keeps Toronto running">
+<meta property="og:description" content="Power, water, transit, health and supply, read from public sources every six hours.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://criticalto.ca/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b2040'/%3E%3Cpath d='M16 4l1 9h2l1 3-2 2 1.500 10h-7L14 18l-2-2 1-3h2z' fill='%2355e0ee'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Figtree:wght@400;500;600&display=swap">
 <style>
-/* Lake Ontario at night: one palette in every theme */
-:root{color-scheme:dark;--night:#060d1a;--deep:#0a1628;--panel:#0f1f38;--line:#1f3557;--ink:#eaf2fb;--mute:#9db0cb;--lake:#1d4f8f;--glow:#4fdcec;--glow-ink:#04202a;--warm:#ffd27a}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
-body{margin:0;background:var(--night);color:var(--ink);font:17px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Archivo,system-ui,sans-serif;font-stretch:112%;line-height:1.05;margin:0 0 .45em;letter-spacing:-.01em}
-h2{font-size:clamp(30px,4vw,44px);font-weight:800}
-h3{font-size:22px;font-weight:750;line-height:1.15}
-p{margin:0 0 1em;max-width:66ch}
-a{color:var(--glow);text-underline-offset:.2em}
-a:focus-visible,button:focus-visible{outline:3px solid var(--glow);outline-offset:3px;border-radius:3px}
-.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,36px)}
-.band{padding:clamp(56px,8vw,104px) 0}
-.lede{font-size:clamp(18px,1.6vw,20px);color:var(--mute)}
+/* Lake Ontario at night: one palette in both themes */
+:root{color-scheme:dark;--deep:#061021;--lake:#0b2040;--line:#24466f;--ink:#f1f7fd;--mute:#a9bdd6;--glow:#55e0ee;--warm:#ffc773;--high:#ff8d7a}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:20px}
+body{margin:0;background:var(--deep);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Jost,Futura,system-ui,sans-serif;font-weight:500;line-height:1.05;margin:0;letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:clamp(32px,4.2vw,52px);max-width:20ch}p{margin:0;max-width:62ch}a{color:inherit}
+.w{max-width:1240px;margin:auto;padding-inline:max(5vw,18px)}.band{padding-block:clamp(64px,9vw,128px)}.mute{color:var(--mute)}
+:focus-visible{outline:3px solid var(--glow);outline-offset:4px;border-radius:4px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
+</style></head><body>
 
 <style>
-.top{position:sticky;top:0;z-index:10;background:rgba(6,13,26,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;gap:12px 28px;min-height:64px;flex-wrap:wrap}
-.mark{font:850 22px/1 Archivo,sans-serif;font-stretch:118%;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
-.mark b{color:var(--glow)}
-.top nav{margin-left:auto;display:flex;gap:4px 24px;flex-wrap:wrap}
-.top nav a{color:var(--mute);text-decoration:none;font-weight:500;font-size:15.5px;padding:10px 0}
-.top nav a:hover{color:var(--ink)}
+.hero{position:relative;height:clamp(640px,96svh,920px);overflow:hidden;background:#1f5c9c}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero .w{position:relative;height:100%;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:8px 28px;padding-block:22px;flex-wrap:wrap}
+.mark{font:600 25px Jost,sans-serif;text-decoration:none;margin-right:auto}
+header nav{display:flex;gap:4px 26px}header nav a{text-decoration:none;font-weight:500;padding:10px 0}header nav a:hover{text-decoration:underline;text-underline-offset:.35em}
+.hero h1{font-size:clamp(42px,5.6vw,80px);max-width:10ch;margin-top:clamp(16px,5vh,56px)}
+.hero .lede{text-shadow:0 1px 14px #0b2a5099;margin-top:20px;font-size:19px;max-width:34ch;font-weight:500}
+.time{margin-top:auto;padding-bottom:26px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 22px;align-items:center}
+.time output{font:500 26px Jost,sans-serif;min-width:7.2em;font-variant-numeric:tabular-nums}
+.time small{grid-column:1/-1;font-size:14.5px;color:#dbe8f6}
+input[type=range]{appearance:none;width:100%;height:44px;background:none;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:3px;background:#ffffff80;border-radius:3px}input[type=range]::-moz-range-track{height:3px;background:#ffffff80}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:24px;height:24px;margin-top:-10.5px;border-radius:50%;background:#fff}input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radius:50%;background:#fff}
+button{font:600 16px Figtree,sans-serif;min-height:44px;padding:0 20px;border-radius:99px;border:1.5px solid #ffffff90;background:none;color:inherit;cursor:pointer}button:hover{border-color:#fff;background:#ffffff1c}
+@media(max-width:640px){header nav{gap:4px 18px;font-size:15px}header nav .x{display:none}.time{grid-template-columns:minmax(0,1fr) auto}.time input{grid-column:1/-1;grid-row:2}.hero .lede{font-size:17px}}
 </style>
-<header class="top"><div class="wrap">
-  <a class="mark" href="./">Critical<b>TO</b></a>
-  <nav aria-label="Main">
-    <a href="#boards">Boards</a>
-    <a href="#how">How it works</a>
-    <a href="#next">What's next</a>
-    <a href="#contact">Contact</a>
-  </nav>
-</div></header>
+<section class="hero"><canvas id="sky" role="img" aria-label="Drawing of the Toronto skyline seen from the Islands, lit for the chosen time of day"></canvas>
+<div class="w"><header><a class="mark" href="#">CriticalTO</a><nav aria-label="Main"><a href="#now">Right now</a><a href="#record" class="x">The record</a><a href="#boards">Boards</a><a href="#about">About</a></nav></header>
+<h1>What keeps Toronto running</h1><p class="lede">Power, water, transit, health and supply, read from public sources every six hours.</p>
+<div class="time"><output id="clock" for="t"></output><input id="t" type="range" min="0" max="1439" aria-label="Time of day in Toronto"><button id="nowb">Now</button><small id="sun"></small></div></div></section>
 
 <style>
-.hero{position:relative;background:linear-gradient(180deg,#040a15 0%,#0a1a33 58%,#0d2242 100%);overflow:hidden}
-.hero .copy{position:relative;z-index:2;padding-top:clamp(48px,8vw,96px)}
-.hero h1{font-size:clamp(40px,6.4vw,78px);font-weight:850;font-stretch:115%;max-width:15ch;margin-bottom:.35em}
-.hero h1 em{font-style:normal;color:var(--glow)}
-.hero .lede{max-width:56ch;color:#c2d2e8}
-.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:999px;font:650 16px "IBM Plex Sans",sans-serif;text-decoration:none}
-.btn.on{background:var(--glow);color:var(--glow-ink)}
-.btn.on:hover{background:#7fe8f3}
-.btn.off{border:1.5px solid #3a5a86;color:var(--ink)}
-.btn.off:hover{border-color:var(--glow)}
-.city{display:block;width:100%;height:clamp(240px,34vw,440px);margin-top:clamp(8px,2vw,24px)}
-.city text{font:600 13px "IBM Plex Sans",sans-serif;fill:#bfe9f0}
+.under{background:linear-gradient(#0b2a50,#0b2040 22%,var(--deep));padding-block:clamp(56px,7vw,96px) clamp(48px,6vw,88px)}
+.under .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px 40px;margin-bottom:clamp(28px,4vw,52px)}
+.pipe{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(40px,1.5fr) minmax(0,1.9fr);gap:0 clamp(16px,3vw,44px);align-items:center;padding-block:15px}
+.pipe h3{font-size:24px}.pipe .src{text-wrap:balance;font-size:14.5px;color:var(--mute)}
+.pipe i{height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,var(--c) 24%);position:relative;overflow:visible}
+.pipe i::after{content:"";position:absolute;right:-6px;top:-5px;width:13px;height:13px;border-radius:50%;background:var(--c)}
+.pipe i::before{content:"";position:absolute;top:-2px;left:0;width:34px;height:7px;border-radius:7px;background:#fff;animation:go var(--s) linear infinite}
+@keyframes go{from{left:0;opacity:0}15%{opacity:.9}85%{opacity:.9}to{left:calc(100% - 34px);opacity:0}}
+.pipe b{font:500 clamp(26px,3vw,40px)/1.1 Jost,sans-serif;font-variant-numeric:tabular-nums;display:block}
+@media(max-width:640px){.pipe{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);padding-block:14px}.pipe i{grid-column:1/-1;margin:0 8px 12px 0;grid-row:1}.pipe h3{font-size:20px}}
 </style>
-<section class="hero">
-  <div class="wrap copy">
-    <h1>Toronto's critical infrastructure, <em>sector by sector.</em></h1>
-    <p class="lede">CriticalTO watches the systems a city of three million runs on: the power grid, gas pipelines, water plants, transit, hospitals and supply chains. It combines live public data with plain-language analysis, so residents can see what is normal, what is under strain and why it matters.</p>
-    <div class="ctas">
-      <a class="btn on" href="https://data.criticalto.ca">Open the Toronto board</a>
-      <a class="btn off" href="#boards">See all six boards</a>
-    </div>
-  </div>
-  <svg class="city" viewBox="0 0 1200 440" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Night skyline of Toronto over Lake Ontario, with glowing lines marking the power grid, the rail corridor and a water intake pipe out into the lake">
-    <defs>
-      <linearGradient id="lk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d2242"/><stop offset="1" stop-color="#050b16"/></linearGradient>
-      <filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-    </defs>
-    <g id="stars" fill="#cfe3ff" opacity=".7"></g>
-    <!-- power grid: pylons on the left -->
-    <g stroke="#2b4a74" stroke-width="2" fill="none">
-      <path d="M60 300 L80 190 L100 300 M66 250 H94 M70 222 H90"/>
-      <path d="M210 300 L230 200 L250 300 M216 254 H244 M220 228 H240"/>
-    </g>
-    <path d="M0 214 Q70 200 80 192 Q150 214 230 202 Q300 196 360 230" stroke="var(--glow)" stroke-width="2.5" fill="none" filter="url(#gl)"/>
-    <text x="110" y="182">Power grid</text>
-    <!-- skyline -->
-    <g fill="#0b1830" id="towers">
-      <rect x="330" y="236" width="44" height="80"/><rect x="380" y="200" width="36" height="116"/><rect x="420" y="168" width="50" height="148"/>
-      <rect x="476" y="214" width="30" height="102"/>
-      <!-- CN Tower -->
-      <path d="M560 316 L566 120 L563 96 L570 92 L572 40 L575 40 L577 92 L584 96 L581 120 L587 316Z"/>
-      <ellipse cx="573.5" cy="108" rx="16" ry="9"/>
-      <rect x="600" y="150" width="46" height="166"/><rect x="652" y="122" width="40" height="194"/><rect x="698" y="176" width="54" height="140"/>
-      <rect x="758" y="140" width="34" height="176"/><rect x="798" y="196" width="48" height="120"/><rect x="852" y="226" width="40" height="90"/>
-      <rect x="898" y="248" width="60" height="68"/>
-    </g>
-    <circle cx="573.5" cy="41" r="3" fill="#ff5a5a"/>
-    <g id="win" fill="var(--warm)"></g>
-    <!-- shoreline + lake -->
-    <rect x="0" y="316" width="1200" height="124" fill="url(#lk)"/>
-    <g id="refl" stroke="#2e5f99" stroke-width="2" opacity=".45"></g>
-    <!-- rail corridor along the shore -->
-    <path d="M0 310 Q300 300 600 312 T1200 296" stroke="var(--glow)" stroke-width="2.5" fill="none" stroke-dasharray="14 8" filter="url(#gl)"/>
-    <text x="960" y="288">Rail corridor</text>
-    <!-- water intake pipe out into the lake -->
-    <path d="M1040 318 Q1060 370 1120 404" stroke="var(--glow)" stroke-width="2.5" fill="none" stroke-dasharray="4 6" filter="url(#gl)"/>
-    <circle cx="1120" cy="404" r="6" fill="var(--glow)" filter="url(#gl)"/>
-    <text x="930" y="420">Lake Ontario water intake</text>
-    <!-- gas line arriving from the west, underground -->
-    <path d="M0 340 Q180 350 330 334" stroke="var(--warm)" stroke-width="2" fill="none" stroke-dasharray="2 6" opacity=".9"/>
-    <text x="40" y="368" style="fill:#ffe2a8">Gas supply from the west</text>
-  </svg>
-</section>
+<section class="under" id="now"><div class="w"><div class="top"><h2>Below the waterline, right now</h2><p class="mute" id="fresh" style="max-width:36ch"></p></div><div id="pipes"></div></div></section>
 
 <style>
-.boards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:36px}
-.card{grid-column:span 2;display:flex;flex-direction:column;gap:10px;padding:26px 24px 22px;background:var(--panel);border:1px solid var(--line);border-radius:14px;color:var(--ink);text-decoration:none;transition:border-color .15s,transform .15s}
-.card:hover{border-color:var(--glow);transform:translateY(-2px)}
-.card.big{grid-column:span 6;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:12px 40px;padding:34px 34px 30px;background:linear-gradient(120deg,#11284a,#0f1f38 60%);border-color:#2a4c7a}
-.card.half{grid-column:span 3}
-.card p{color:var(--mute);margin:0;font-size:16px}
-.card .where{margin-top:auto;padding-top:12px;font-weight:600;color:var(--glow);font-size:15px}
-.card.big h3{font-size:clamp(26px,3vw,34px)}
-.facts{list-style:none;margin:0;padding:0;display:grid;gap:10px;align-content:start}
-.facts li{padding:10px 14px;border-left:3px solid var(--glow);background:rgba(79,220,236,.06);border-radius:0 8px 8px 0;font-size:15.5px;color:#d3e2f3}
-.facts b{font:800 20px Archivo,sans-serif;color:var(--ink);margin-right:6px}
-.scope{font-size:14px;color:var(--mute);font-weight:500}
-@media(max-width:900px){.card,.card.half{grid-column:span 3}.card.big{grid-column:span 6;grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.card,.card.half,.card.big{grid-column:span 6}}
+#record{background:#d9eef3;color:#07203c}#record .mute{color:#3b5672}
+.find{display:flex;flex-wrap:wrap;gap:14px 40px;justify-content:space-between;align-items:end}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:30px 0 12px}.pick button{border-color:#6f8ca6;min-height:44px}.pick button:hover{background:#07203c12;border-color:#07203c}.pick [aria-pressed=true]{background:#07203c;color:#fff;border-color:#07203c}
+#chart{display:block;width:100%;height:clamp(280px,38vw,440px)}#chart text{font:500 14px Figtree,sans-serif;fill:#3b5672}#chart .k{fill:#07203c;font-weight:600;font-size:15px}
 </style>
-<section class="band" id="boards" style="background:var(--deep)">
-  <div class="wrap">
-    <h2>Six boards, one approach</h2>
-    <p class="lede">Each board is its own live tool, built on public data and updated automatically. Start with Toronto, then follow the supply chains outward.</p>
-    <div class="boards">
-      <a class="card big" href="https://data.criticalto.ca">
-        <div>
-          <span class="scope">Toronto</span>
-          <h3>Toronto Infrastructure Intelligence</h3>
-          <p>The flagship board. Energy, water, transit, health, finance, food and public safety in one view, with each reading marked normal, watch or alert and linked to its source.</p>
-          <span class="where">data.criticalto.ca →</span>
-        </div>
-        <ul class="facts">
-          <li><b>60</b>indicators across seven sectors</li>
-          <li><b>6 h</b>between automatic updates</li>
-          <li><b>Weekly</b>snapshots saved since March 2026</li>
-        </ul>
-      </a>
-      <a class="card half" href="https://global.criticalto.ca">
-        <span class="scope">Global</span>
-        <h3>CSI Global</h3>
-        <p>Community Supply Chain Intelligence: early warning of energy, food and water shocks for vulnerable communities, from shipping chokepoints and crude prices to river anomalies and currency stress.</p>
-        <span class="where">global.criticalto.ca →</span>
-      </a>
-      <a class="card half" href="https://fuel.criticalto.ca">
-        <span class="scope">Global</span>
-        <h3>Global Refinery Intelligence</h3>
-        <p>Refinery capacity, closures and war damage worldwide, and the nine steps from crude oil to the pump that decide what Toronto pays for fuel.</p>
-        <span class="where">fuel.criticalto.ca →</span>
-      </a>
-      <a class="card" href="https://waterwatch.criticalto.ca">
-        <span class="scope">Canada and New York</span>
-        <h3>WaterWatch</h3>
-        <p>Where nine Canadian cities and New York get their water, how much is in storage, river flows into each system, and any watering restrictions in force.</p>
-        <span class="where">waterwatch.criticalto.ca →</span>
-      </a>
-      <a class="card" href="https://rail.criticalto.ca">
-        <span class="scope">Canada</span>
-        <h3>RailWatch</h3>
-        <p>Freight rail across Canada: the main corridors from Ontario to British Columbia, active incidents such as wildfire closures, and a decoder for the cars that move through Toronto.</p>
-        <span class="where">rail.criticalto.ca →</span>
-      </a>
-      <a class="card" href="https://pei.criticalto.ca">
-        <span class="scope">Prince Edward Island</span>
-        <h3>PEI Infrastructure Intelligence</h3>
-        <p>What is at stake for Island energy, health and housing, read through the same sector framework.</p>
-        <span class="where">pei.criticalto.ca →</span>
-      </a>
-      <div class="card" style="grid-column:span 6;border-style:dashed;background:transparent">
-        <span class="scope">Coming next</span>
-        <h3>How Toronto compares</h3>
-        <p>Toronto beside the world's largest cities, one sector at a time, opening with New York.</p>
-        <a class="where" href="#next" style="text-decoration:none">What's next →</a>
-      </div>
-    </div>
-  </div>
-</section>
+<section class="band" id="record"><div class="w"><div class="find"><h2 id="finding">The record so far</h2><p class="mute" id="say" style="max-width:38ch"></p></div><div class="pick" id="pick" role="group" aria-label="Choose a reading"></div><svg id="chart" role="img" aria-label="Daily readings since March 16, 2026"></svg><p class="mute" id="span" style="font-size:15px;margin-top:12px"></p></div></section>
 
 <style>
-.steps{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
-.steps li{padding:24px 24px 8px 0;border-right:1px solid var(--line);padding-left:24px}
-.steps li:first-child{padding-left:0}.steps li:last-child{border-right:0}
-.steps h3{color:var(--glow);font-size:20px}
-.steps p{color:var(--mute);font-size:16px}
-.ten{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 0;padding:0;list-style:none}
-.ten li{padding:7px 14px;border:1px solid var(--line);border-radius:999px;font-size:14.5px;color:#cfdcef}
-.ten li.off{color:#6f84a3;border-style:dashed}
-@media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps li{border-right:0;padding-left:0;border-bottom:1px solid var(--line)}}
-@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+.bl{list-style:none;padding:0;margin:clamp(30px,4vw,56px) 0 0}.bl a{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1.6fr) auto;gap:6px 36px;align-items:baseline;padding:24px 0;border-top:1px solid var(--line);text-decoration:none;transition:padding .2s}
+.bl li:last-child a{border-bottom:1px solid var(--line)}.bl a:hover{padding-left:16px;color:var(--glow)}.bl h3{font-size:clamp(25px,2.8vw,36px)}.bl p{color:var(--mute)}.bl span{font-weight:600}
+@media(max-width:760px){.bl a{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band" id="how">
-  <div class="wrap">
-    <h2>How it works</h2>
-    <p class="lede">CriticalTO is an independent infrastructure intelligence project. It does not estimate or sensationalize. It reads what public sources publish and says plainly what the numbers show.</p>
-    <ol class="steps">
-      <li><h3>Ten sectors</h3><p>Readings are sorted by Public Safety Canada's ten critical infrastructure sectors, so any city can be compared on the same terms.</p></li>
-      <li><h3>Public sources</h3><p>The IESO, Toronto Water, the TTC, Metrolinx, the Public Health Agency of Canada, Statistics Canada, the Bank of Canada and more. Every reading links back.</p></li>
-      <li><h3>Every six hours</h3><p>Automated scrapers refresh the boards around the clock. Sources that only publish PDF reports are entered by hand and marked as manual.</p></li>
-      <li><h3>Flagged, not guessed</h3><p>When a source fails or returns something unreliable, the reading is flagged as an error rather than filled in.</p></li>
-    </ol>
-    <ul class="ten" aria-label="The ten sectors">
-      <li>Energy and utilities</li><li>Water</li><li>Transportation</li><li>Health</li><li>Finance</li><li>Food</li><li>Safety</li>
-      <li class="off">Information and communication technology</li><li class="off">Government</li><li class="off">Manufacturing</li>
-    </ul>
-    <p class="scope" style="margin-top:12px">Dashed sectors are not yet tracked in Toronto.</p>
-  </div>
-</section>
+<section class="band" id="boards"><div class="w"><h2>Six boards, from the tap to the tanker</h2><ul class="bl" id="bl"></ul></div></section>
 
 <style>
-.next{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
-.next article{padding:30px;border-radius:14px;background:var(--panel);border:1px solid var(--line)}
-.next .tag{display:block;font-size:14px;color:var(--glow);font-weight:600;margin-bottom:8px}
-@media(max-width:800px){.next{grid-template-columns:minmax(0,1fr)}}
+#about{background:#0f3a66}.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:start}
+.two p+p{margin-top:16px}#runs div{display:grid;grid-template-columns:3.2ch minmax(0,1fr);gap:2px 18px;align-items:center;margin-bottom:14px}.runs b{font:500 32px/1 Jost,sans-serif;text-align:right;font-variant-numeric:tabular-nums}.runs u{display:block;height:10px;border-radius:10px;margin-bottom:4px;min-width:10px}
+.runs h3{font-size:26px;margin-bottom:22px}@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band" id="next" style="background:var(--deep)">
-  <div class="wrap">
-    <h2>What's next</h2>
-    <div class="next">
-      <article>
-        <span class="tag">New series</span>
-        <h3>How Toronto compares</h3>
-        <p>A weekly look at Toronto beside the world's largest cities, one sector at a time. The pilot covers water and energy and opens with New York City: what each city runs, what it costs, and what a resident can actually see.</p>
-      </article>
-      <article id="brief">
-        <span class="tag">Returning soon</span>
-        <h3>The weekly brief</h3>
-        <p>A short Monday read on what moved in Toronto's infrastructure last week and what to watch next, connecting signals across sectors in plain language.</p>
-        <p style="margin:0;color:var(--mute)">To be added to the first send, write to <a href="mailto:info@criticalto.ca">info@criticalto.ca</a>.</p>
-      </article>
-    </div>
-  </div>
-</section>
+<section class="band" id="about"><div class="w two"><div><h2>Run by someone who has worked inside these systems</h2><p style="margin-top:26px">CriticalTO is run by an infrastructure protection specialist with a master's degree in infrastructure protection and international security, and years in facilities, emergency preparedness and disaster response.</p><p>It is independent. It is not affiliated with the City of Toronto, the TTC, Toronto Hydro or any government.</p></div>
+<div class="runs"><h3>The latest data run, failures included</h3><div id="runs"></div></div></div></section>
 
 <style>
-.contact{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:24px}
-.contact .addr{font:800 clamp(26px,3.6vw,42px)/1.1 Archivo,sans-serif;font-stretch:112%;color:var(--glow);text-decoration:none;overflow-wrap:anywhere}
-.contact .addr:hover{text-decoration:underline}
-footer{border-top:1px solid var(--line);padding:32px 0 48px;font-size:14.5px;color:var(--mute)}
-footer p{max-width:86ch;margin:.35em 0}
+.last .two{align-items:end}.last a.big{display:inline-block;margin-top:24px;font:500 clamp(25px,3.4vw,44px) Jost,sans-serif;color:var(--glow);text-underline-offset:.18em;text-decoration-thickness:2px}
+footer{border-top:1px solid var(--line);padding-block:28px 44px;font-size:15px;color:var(--mute)}footer p{max-width:90ch}
 </style>
-<section class="band" id="contact">
-  <div class="wrap contact">
-    <div>
-      <h2>Have a tip, a data source or a question?</h2>
-      <p class="lede" style="margin:0">Corrections and new sources are always welcome.</p>
-    </div>
-    <a class="addr" href="mailto:info@criticalto.ca">info@criticalto.ca</a>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    <p><strong style="color:var(--ink)">CriticalTO</strong> is an independent civic-technology project. It is not affiliated with the City of Toronto, Toronto Water, Toronto Hydro, the TTC, Metrolinx or any government.</p>
-    <p>Board readings come from public sources and are often provisional. Do not use them for decisions about personal or public safety. In an emergency, call 911.</p>
-  </div>
-</footer>
+<section class="band last"><div class="w two"><div><h2>The Monday brief</h2><p style="margin-top:20px" class="mute">What moved in Toronto's systems last week, and what to watch next. Write to be added to the first issue.</p></div><div><a class="big" href="mailto:info@criticalto.ca">info@criticalto.ca</a></div></div></section>
+<footer><div class="w"><p>Readings come from public sources and are often provisional. Do not use them for decisions about personal safety. In an emergency, call 911.</p></div></footer>
 
 <script>
 {
-  // Decorative stars, lit windows and lake reflections, drawn once
-  const NS = 'http://www.w3.org/2000/svg';
-  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  const add = (g, tag, a) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); g.appendChild(e); };
-  const stars = document.getElementById('stars');
-  for (let i = 0; i < 70; i++) add(stars, 'circle', {cx: rnd() * 1200, cy: rnd() * 150, r: rnd() < .15 ? 1.6 : .9});
-  const win = document.getElementById('win');
-  for (const t of document.querySelectorAll('#towers rect')) {
-    const x = +t.getAttribute('x'), y = +t.getAttribute('y'), w = +t.getAttribute('width'), h = +t.getAttribute('height');
-    for (let yy = y + 8; yy < y + h - 6; yy += 11) for (let xx = x + 6; xx < x + w - 6; xx += 9)
-      if (rnd() < .22) add(win, 'rect', {x: xx, y: yy, width: 3.5, height: 5, opacity: (.45 + rnd() * .5).toFixed(2)});
-  }
-  const refl = document.getElementById('refl');
-  for (let i = 0; i < 26; i++) { const x = 320 + rnd() * 660, y = 326 + rnd() * 100, w = 10 + rnd() * 50; add(refl, 'line', {x1: x, y1: y, x2: x + w, y2: y}); }
+// Live data comes from the Toronto board. If it cannot be reached, the page shows
+// the saved copy below and says how old it is.
+const BASE='https://data.criticalto.ca/',SNAP={"run_timestamp":"2026-12-26T21:20:55.489554Z","totals":{"ok":30,"warn":3,"alert":4,"error":4,"manual":17},"results":[{"indicator":"Total Generation (MW)","value":16803.0,"status":"ok","data_date":"2026-12-26","notes":"Tier 3 — Local real-time delivery. Hour ending 24:00 UTC. Mix: NUCLEAR: 7430MW, WIND: 4249MW, HYDRO: 4078MW, GAS: 968MW, BIOFUEL: 64MW, OTHER: 14MW, SOLAR: 0MW. Chain terminus: Brent/NGAS (Tier 1) → TCPL utilization (Tier 2) → IESO dispatch / pump price (Tier 3)."},{"indicator":"Nuclear Output (MW)","value":7430.0,"status":"ok","data_date":"2026-12-26","notes":"Hour ending 24:00 UTC."},{"indicator":"Hydro Output (MW)","value":4078.0,"status":"ok","data_date":"2026-12-26","notes":"Hour ending 24:00 UTC."},{"indicator":"Wind Output (MW)","value":4249.0,"status":"ok","data_date":"2026-12-26","notes":"Hour ending 24:00 UTC."},{"indicator":"Ontario Demand (MW)","status":"error","data_date":"2026-12-26","notes":"WITHDRAWN: the figure has not changed in 61 days (limit 2). Last figure: 13513.1 MW. "},{"indicator":"Dawn Hub Gas Storage (Ontario)","value":297.0,"status":"ok","data_date":"2026-12-26","notes":"Dawn + Tecumseh working storage: 297 PJ (281.5 Bcf, 94.3% of 315 PJ working capacity). Previous period: 292 PJ (276.8 Bcf). Change: +5 PJ (▲ injecting). Season: withdrawal season (Oct–Mar) — winter supply buffer critical. Thresholds — Warn: <142 PJ, Alert: <94 PJ. Ontario gas supply chain: Brent crude (Tier 1) → TCPL pipelines (Tier 2) → Dawn storage + Enbridge distribution (Tier 2) → GTA consumers (Tier 3). Dawn is Canada's largest integrated underground storage facility (~33 pools). Published twice monthly. Source: https://www.enbridgegas.com/storage-transportation/operational-information/storage-reporting"},{"indicator":"Active Water Outages","value":0,"status":"ok","data_date":"2026-12-26","notes":"Emergency repairs: 0, Planned work: 0, Other: 0. Oldest active since: unknown. Earliest est. restoration: unknown. Active locations: . Source: toronto.ca/no-water-map — real-time feed."},{"indicator":"Boil Water Advisories","value":0,"status":"ok","data_date":"2026-12-26","notes":"No active boil water advisories detected. Toronto's 4 treatment plants serve ~4M people. An advisory would appear at toronto.ca/tap-water."},{"indicator":"Wastewater Signal — COVID-19 (SARS-CoV-2)","value":3,"status":"alert","data_date":"2026-12-13","notes":"Toronto wastewater surveillance — COVID-19 (SARS-CoV-2). Signal level: High. Trend: Increasing. Week of 2026-12-13. Scale: Non-detect=0, Low=1, Moderate=2, High=3, Very High=4. Alert threshold: High or above on any pathogen. Source: PHAC Health Infobase API — health-infobase.canada.ca/api/wastewater"},{"indicator":"Wastewater Signal — Influenza A","value":3,"status":"alert","data_date":"2026-12-13","notes":"Toronto wastewater surveillance — Influenza A. Signal level: High. Week of 2026-12-13. Scale: Non-detect=0, Low=1, Moderate=2, High=3, Very High=4. Alert threshold: High or above on any pathogen. Source: PHAC Health Infobase API — health-infobase.canada.ca/api/wastewater"},{"indicator":"Wastewater Signal — Influenza B","value":2,"status":"warn","data_date":"2026-12-13","notes":"Toronto wastewater surveillance — Influenza B. Signal level: Moderate. Week of 2026-12-13. Scale: Non-detect=0, Low=1, Moderate=2, High=3, Very High=4. Alert threshold: High or above on any pathogen. Source: PHAC Health Infobase API — health-infobase.canada.ca/api/wastewater"},{"indicator":"Wastewater Signal — RSV","value":3,"status":"alert","data_date":"2026-12-13","notes":"Toronto wastewater surveillance — RSV. Signal level: High. Trend: Increasing. Week of 2026-12-13. Scale: Non-detect=0, Low=1, Moderate=2, High=3, Very High=4. Alert threshold: High or above on any pathogen. Source: PHAC Health Infobase API — health-infobase.canada.ca/api/wastewater"},{"indicator":"Shelter System Capacity","value":4387,"status":"ok","data_date":"2026-12-25","notes":"138 programs at 4am snapshot"},{"indicator":"Shelter Occupancy","value":4024,"status":"ok","data_date":"2026-12-25","notes":"Occupancy rate: 91.7%. Threshold: 95% = Warning"},{"indicator":"TTC Subway Service Status","value":0,"status":"ok","data_date":"2026-12-26","notes":"TTC subway: Normal service on all subway lines. 15 subway alert(s) (0 unplanned, 15 planned). API updated: 2026-12-26T16:03 (5.3h ago). Lines 1–4 (Yonge-University, Bloor-Danforth, Scarborough, Sheppard). ~1.7M weekly riders. Unplanned Line 1/2 suspension = Tier-1 mobility event."},{"indicator":"CN Freight Labour Risk","value":1,"status":"warn","data_date":"2026-12-26","display":"Dispute filed; contract ends Dec 31, 2026","notes":"The Teamsters (TCRC), representing about 6,000 CN train crew and yard staff, filed a notice of dispute on December 8, 2026. The agreement expires December 31, 2026. A conciliation period and a cooling-off period come before any legal strike or lockout. Scale: 0=No dispute, 1=Active dispute or negotiations, 2=Strike or lockout notice. Checked by hand 2026-12-26; re-check by 2027-01-04."}]},HIST={"fields":["Total Generation (MW)","Nuclear Output (MW)","Hydro Output (MW)","Gas Output (MW)","Wind Output (MW)","Active Water Outages","Fuel Price — Toronto","Shelter Occupancy","Brent Crude Price"],"days":{"20260316":[18274.0,9664.0,3378.0,1043.0,4172.0,null,157.2,4594,85.28],"20260317":[19404.0,9674.0,4005.0,1613.0,4098.0,null,168.9,4602,85.28],"20260318":[20100.0,9636.0,4596.0,4823.0,1028.0,3,168.9,4600,96.16],"20260319":[19529.0,9431.0,4094.0,4269.0,1682.0,1,168.9,4550,96.16],"20260321":[18473.0,9835.0,4044.0,3280.0,1263.0,1,168.9,4488,96.16],"20260322":[18034.0,9948.0,3819.0,2864.0,1342.0,0,178.9,null,null],"20260323":[18576.0,9911.0,4084.0,2663.0,1867.0,0,178.9,null,100.39],"20260324":[18558.0,9112.0,4252.0,4792.0,353.0,1,null,null,100.29],"20260325":[18464.0,9114.0,4340.0,4425.0,583.0,4,null,4533,97.91],"20260326":[18845.0,9520.0,3704.0,2408.0,3213.0,2,null,4556,101.3],"20260328":[18516.0,9997.0,3870.0,3930.0,713.0,2,null,4562,105.32],"20260329":[18722.0,9997.0,4032.0,2512.0,2180.0,2,null,4540,105.32],"20260330":[17418.0,9257.0,3662.0,1994.0,2454.0,3,null,4507,107.7],"20260331":[16778.0,9110.0,3250.0,1837.0,2580.0,3,null,4481,104.67],"20260401":[17214.0,9117.0,3762.0,2096.0,2239.0,3,184.9,4453,101.04],"20260402":[18907.0,9099.0,4109.0,3914.0,1785.0,0,179.9,4407,108.58],"20260404":[16612.0,9106.0,4510.0,1587.0,1311.0,0,187.9,4366,109.05],"20260405":[16813.0,9113.0,3639.0,554.0,3507.0,0,187.9,4337,109.05],"20260406":[16360.0,9101.0,4748.0,758.0,1753.0,0,187.9,4329,110.01],"20260407":[18557.0,9103.0,3942.0,1939.0,3573.0,1,188.9,4384,109.58],"20260408":[17536.0,9090.0,4492.0,3424.0,529.0,1,186.9,4442,95.81],"20260409":[16943.0,9096.0,3569.0,229.0,4049.0,1,173.9,4419,96.44],"20260410":[16245.0,9085.0,4698.0,1321.0,1089.0,2,173.9,4364,94.7],"20260411":[17213.0,9097.0,4594.0,2753.0,653.0,3,174.9,4362,95.2],"20260412":[16555.0,8224.0,4280.0,3066.0,983.0,3,174.9,4352,95.2],"20260413":[16767.0,8229.0,3625.0,706.0,4207.0,4,174.9,4320,97.82],"20260414":[17138.0,8229.0,4319.0,2708.0,1882.0,2,174.9,4300,95.09],"20260415":[16816.0,8243.0,4417.0,1957.0,2199.0,2,null,4283,94.66],"20260416":[17617.0,8239.0,5200.0,3513.0,665.0,2,null,4260,98.63],"20260417":[17684.0,8233.0,5562.0,3627.0,262.0,2,null,4228,90.95],"20260418":[17042.0,8231.0,4520.0,1377.0,2914.0,2,173.9,4205,90.38],"20260419":[16959.0,8217.0,5761.0,1243.0,1390.0,2,173.9,4184,90.38],"20260420":[17776.0,8221.0,5627.0,2171.0,1756.0,3,174.9,4170,95.57],"20260421":[17724.0,8228.0,5033.0,2634.0,1828.0,3,163.9,4152,92.4],"20260422":[16950.0,8233.0,4939.0,2449.0,1327.0,0,167.9,4138,101.93],"20260423":[17338.0,8238.0,5702.0,3027.0,355.0,2,167.9,4111,105.23],"20260424":[18150.0,8235.0,5573.0,2479.0,1863.0,3,173.9,4090,99.03],"20260425":[17995.0,8233.0,5324.0,1766.0,2672.0,3,177.9,4082,99.13],"20260426":[17100.0,8235.0,5684.0,2846.0,332.0,3,177.9,4084,99.13],"20260427":[16968.0,8239.0,5321.0,1829.0,1577.0,3,177.9,4070,101.67],"20260428":[16337.0,8231.0,4571.0,193.0,3340.0,1,177.9,4061,104.29],"20260429":[16884.0,8231.0,5725.0,2144.0,782.0,1,178.9,4057,110.63],"20260430":[17342.0,8233.0,5920.0,2249.0,938.0,2,181.9,4043,110.74],"20260501":[17319.0,8224.0,5686.0,3109.0,298.0,3,181.9,4029,108.48],"20260502":[17453.0,8238.0,5667.0,3003.0,545.0,4,190.9,4012,108.17],"20260503":[17128.0,8236.0,5265.0,2259.0,1343.0,4,188.9,4010,108.17],"20260504":[17154.0,8244.0,5004.0,406.0,3498.0,6,188.9,4001,113.93],"20260505":[17032.0,8255.0,4355.0,674.0,3745.0,6,188.9,3990,109.77],"20260506":[17555.0,8240.0,5520.0,3252.0,540.0,1,195.9,3975,101.52],"20260507":[17707.0,8246.0,5522.0,3087.0,852.0,0,190.9,3979,102.44],"20260508":[17981.0,8248.0,5508.0,3810.0,412.0,1,183.9,3974,101.31],"20260509":[17402.0,8244.0,5513.0,1987.0,1655.0,1,183.9,3962,101.29],"20260510":[15558.0,8228.0,4649.0,849.0,1830.0,1,183.9,3969,101.29],"20260511":[16173.0,8239.0,5382.0,2064.0,487.0,1,183.9,3962,104.23],"20260512":[16798.0,8265.0,5642.0,2305.0,583.0,1,187.9,3950,107.7],"20260513":[17353.0,8297.0,5005.0,722.0,3327.0,1,190.9,3940,105.83],"20260514":[17713.0,8290.0,5686.0,1438.0,2290.0,0,190.9,3931,106.14],"20260515":[17380.0,8307.0,5829.0,2804.0,437.0,0,190.9,3921,109.33],"20260516":[16972.0,8294.0,5296.0,540.0,2840.0,1,189.9,3918,109.26],"20260517":[16461.0,8300.0,5189.0,914.0,2058.0,1,193.9,3907,109.26],"20260518":[17489.0,8294.0,5068.0,1404.0,2722.0,1,193.9,3903,109.64],"20260519":[18903.0,8116.0,5828.0,3637.0,1322.0,0,193.9,3944,111.42],"20260520":[18609.0,8225.0,5565.0,2407.0,2412.0,2,193.9,3969,105.02],"20260521":[17050.0,8230.0,5684.0,1949.0,1186.0,2,193.9,3948,103.79],"20260522":[16730.0,8242.0,5873.0,1380.0,1233.0,5,191.9,3938,103.96],"20260523":[16071.0,8237.0,5102.0,186.0,2544.0,5,184.9,3933,100.21],"20260524":[15694.0,8228.0,5579.0,186.0,1699.0,5,183.9,3924,100.21],"20260525":[15423.0,8225.0,5686.0,1167.0,344.0,7,183.9,3914,100.21],"20260526":[17048.0,8225.0,5494.0,1964.0,1363.0,4,183.9,3906,96.62],"20260527":[17882.0,8851.0,5616.0,1966.0,1448.0,0,183.9,3892,92.89],"20260528":[17393.0,9075.0,5546.0,1882.0,872.0,0,183.9,3885,93.3],"20260529":[16763.0,9074.0,4898.0,2342.0,430.0,0,183.9,3882,91.67],"20260530":[16606.0,9148.0,4305.0,188.0,2948.0,0,183.9,3879,91.12],"20260531":[16074.0,9511.0,4924.0,1227.0,392.0,0,183.9,3865,91.12],"20260601":[16707.0,9556.0,5044.0,1742.0,349.0,1,183.9,3865,95.3],"20260602":[16508.0,9571.0,4743.0,1703.0,474.0,2,183.9,3849,95.8],"20260603":[16739.0,9563.0,4983.0,1795.0,381.0,2,181.9,3849,98.02],"20260604":[17286.0,9559.0,4568.0,2290.0,853.0,0,181.9,3844,95.25],"20260605":[18425.0,9751.0,4015.0,3003.0,1585.0,0,181.9,3842,92.93],"20260606":[18664.0,9929.0,4530.0,3024.0,1110.0,0,172.9,3837,93.09],"20260607":[17945.0,10152.0,4305.0,2226.0,1188.0,0,172.9,3847,93.09],"20260608":[17047.0,10258.0,4006.0,1931.0,782.0,0,170.9,3840,94.24],"20260609":[18124.0,10395.0,4002.0,2101.0,1558.0,0,170.9,3837,91.87],"20260610":[19801.0,10392.0,4350.0,3411.0,1590.0,0,168.9,3842,93.81],"20260611":[20138.0,9477.0,4333.0,4451.0,1809.0,0,168.9,3839,88.92],"20260612":[20648.0,9480.0,4548.0,4347.0,2199.0,0,168.9,3841,86.89],"20260613":[18834.0,9466.0,4216.0,3703.0,1377.0,0,168.9,3833,87.33],"20260614":[18734.0,9478.0,4129.0,3016.0,2093.0,0,168.9,3833,87.33],"20260615":[16610.0,9500.0,4023.0,2027.0,1044.0,0,166.9,3833,83.61],"20260616":[16878.0,9518.0,4179.0,1381.0,1769.0,1,161.9,3836,79.49],"20260617":[17319.0,9524.0,4096.0,1747.0,1937.0,1,161.9,3847,78.94],"20260618":[17626.0,9526.0,4386.0,1350.0,2295.0,3,161.9,3850,79.47],"20260619":[17611.0,9508.0,4539.0,1116.0,2428.0,3,161.9,3863,80.59],"20260620":[17147.0,9510.0,4560.0,1725.0,1334.0,3,161.9,3868,80.59],"20260621":[16530.0,9533.0,4644.0,2019.0,319.0,3,161.9,3874,80.59],"20260622":[18313.0,9538.0,4725.0,3846.0,131.0,3,162.9,3872,80.59],"20260623":[18538.0,9542.0,4922.0,3054.0,947.0,1,162.9,3872,77.15],"20260624":[17250.0,9556.0,4554.0,2529.0,544.0,3,162.9,3872,73.3],"20260625":[18435.0,9522.0,4648.0,4003.0,182.0,2,161.9,3885,75.68],"20260626":[18113.0,9524.0,4414.0,3774.0,381.0,2,160.9,3882,72.58],"20260627":[17437.0,9490.0,4294.0,3441.0,195.0,2,162.9,3881,72.6],"20260628":[18194.0,9524.0,3991.0,4264.0,397.0,2,162.9,3884,72.6],"20260629":[19501.0,9539.0,3904.0,5441.0,599.0,2,162.9,3877,73.63],"20260630":[20853.0,9525.0,3885.0,5479.0,1914.0,3,162.9,3876,73.42],"20260701":[21656.0,9493.0,3841.0,6725.0,1532.0,3,162.9,3900,71.2],"20260702":[21396.0,10251.0,4021.0,5072.0,1948.0,3,162.9,3908,71.58],"20260703":[22614.0,9488.0,5398.0,6640.0,950.0,3,162.9,3855,72.13],"20260704":[21383.0,9518.0,4798.0,6306.0,514.0,3,162.9,3882,72.13],"20260705":[20244.0,9510.0,4921.0,5133.0,597.0,3,162.9,3880,72.13],"20260706":[19418.0,9545.0,4560.0,3729.0,1553.0,7,162.9,3858,72.11],"20260707":[null,null,null,null,null,7,162.9,3827,75.87],"20260708":[20404.0,10281.0,4204.0,5744.0,73.0,7,165.9,3809,78.15],"20260709":[21357.0,10261.0,4071.0,6049.0,896.0,7,164.9,3796,75.93],"20260710":[21057.0,10303.0,4006.0,6536.0,38.0,8,165.9,3784,76.07],"20260711":[20859.0,10340.0,3873.0,6023.0,545.0,8,163.9,3775,76.01],"20260712":[19648.0,10276.0,3390.0,5330.0,519.0,8,163.9,3779,76.01],"20260713":[19443.0,10272.0,3400.0,5323.0,392.0,8,163.9,3776,82.73],"20260714":[21537.0,10344.0,3590.0,5573.0,1955.0,1,170.9,3810,85.22],"20260715":[22389.0,10347.0,3995.0,5882.0,1970.0,1,172.9,3836,85.13],"20260716":[19650.0,10351.0,3502.0,5179.0,565.0,2,173.9,3850,84.25],"20260717":[20282.0,10384.0,3443.0,5900.0,509.0,3,172.9,3852,87.74],"20260718":[20536.0,10369.0,3242.0,5003.0,1869.0,3,179.9,3841,88.1],"20260719":[18914.0,10411.0,3308.0,3839.0,1327.0,0,179.9,3854,88.1],"20260720":[18329.0,10428.0,3082.0,4404.0,365.0,1,179.9,3838,89.28],"20260721":[19858.0,10335.0,3318.0,3340.0,2835.0,2,179.9,3804,91.24],"20260722":[19161.0,10347.0,3100.0,2404.0,3281.0,3,180.9,3783,94.31],"20260723":[17756.0,10377.0,3785.0,2807.0,754.0,5,180.9,3770,100.62],"20260724":[18289.0,10419.0,3216.0,3969.0,652.0,5,183.9,3765,96.88],"20260725":[18463.0,10378.0,3641.0,4131.0,313.0,5,179.9,3766,96.78],"20260726":[18836.0,10332.0,3146.0,5084.0,274.0,5,179.9,3767,96.78],"20260727":[19508.0,10322.0,3336.0,5553.0,234.0,5,179.9,3760,88.09],"20260728":[19564.0,10279.0,3178.0,5095.0,963.0,5,176.9,3750,83.97],"20260729":[19843.0,10324.0,3407.0,4734.0,1349.0,5,175.9,3747,90.61],"20260730":[19333.0,10364.0,3287.0,4680.0,974.0,5,179.9,3749,88.99],"20260731":[19286.0,10345.0,3006.0,5710.0,184.0,5,178.9,3742,90.12],"20260801":[19973.0,10300.0,3298.0,6137.0,208.0,5,172.9,3735,90.12],"20260802":[18593.0,9408.0,3062.0,5146.0,950.0,6,170.9,3725,90.12],"20260803":[17370.0,9423.0,3029.0,3228.0,1668.0,6,170.9,3728,84.0],"20260804":[17422.0,8579.0,3242.0,5179.0,404.0,6,170.9,3722,79.35],"20260805":[18328.0,8534.0,3400.0,5636.0,689.0,6,170.9,3729,79.44],"20260806":[18764.0,8496.0,3165.0,6637.0,386.0,6,159.9,3727,83.33],"20260807":[18872.0,8491.0,3080.0,7009.0,211.0,6,158.9,3727,83.51],"20260808":[18843.0,8454.0,3049.0,6328.0,916.0,6,161.9,3727,83.55],"20260809":[18402.0,8465.0,3403.0,5895.0,604.0,6,161.9,3727,83.55],"20260810":[18341.0,8459.0,3231.0,5720.0,889.0,6,161.9,3727,87.72],"20260811":[18232.0,8484.0,2977.0,6373.0,317.0,7,161.9,3727,88.79],"20260812":[18539.0,8456.0,3172.0,6702.0,87.0,8,166.9,3727,88.89],"20260813":[18465.0,8483.0,3322.0,6005.0,612.0,9,166.9,3727,86.86],"20260814":[18358.0,8482.0,3143.0,6652.0,43.0,9,167.9,3727,88.72],"20260815":[18546.0,8549.0,2975.0,6529.0,394.0,9,166.9,3727,88.52],"20260816":[18908.0,8464.0,3027.0,5517.0,1880.0,9,168.9,3727,88.52],"20260817":[18806.0,8436.0,3112.0,6016.0,1221.0,9,168.9,3727,90.99],"20260818":[18267.0,8483.0,3052.0,6465.0,246.0,11,168.9,3727,91.01],"20260819":[18952.0,8427.0,3112.0,5910.0,1494.0,12,168.9,3710,91.85],"20260820":[18051.0,8464.0,3037.0,5859.0,672.0,13,173.9,3698,93.46],"20260821":[17777.0,8502.0,3127.0,5885.0,247.0,15,171.9,3715,94.61],"20260822":[18218.0,8506.0,2857.0,5320.0,1465.0,15,171.9,3719,94.39],"20260823":[17547.0,8412.0,2746.0,5060.0,1310.0,15,175.9,3719,94.39],"20260824":[16583.0,7684.0,3448.0,3407.0,2023.0,15,175.9,3716,92.02],"20260825":[16863.0,7760.0,4044.0,4599.0,438.0,15,175.9,3724,87.11],"20260826":[17468.0,7858.0,3868.0,5174.0,497.0,16,172.9,3711,86.71],"20260827":[18578.0,7782.0,4233.0,4736.0,1748.0,17,171.9,3712,88.56],"20260828":[17955.0,7803.0,4081.0,5283.0,708.0,17,175.9,3712,88.29],"20260829":[17099.0,8524.0,4103.0,3733.0,722.0,17,177.9,3704,88.1],"20260830":[16646.0,8544.0,4159.0,3054.0,872.0,17,182.9,3713,88.1],"20260831":[17261.0,8501.0,3924.0,3738.0,1082.0,17,182.9,3699,88.55],"20260901":[18919.0,8494.0,3470.0,5235.0,1617.0,17,182.9,3691,95.25],"20260902":[18893.0,8463.0,3597.0,5952.0,748.0,19,181.9,3687,95.07],"20260903":[18361.0,8460.0,3866.0,5073.0,927.0,19,184.9,3670,95.82],"20260904":[17956.0,8472.0,3926.0,5353.0,139.0,19,182.9,3669,96.09],"20260905":[18143.0,8491.0,3942.0,5277.0,404.0,19,187.9,3663,96.28],"20260906":[17711.0,8511.0,3306.0,4858.0,1036.0,19,187.9,3662,96.28],"20260907":[16615.0,8535.0,3201.0,4399.0,459.0,19,187.9,3660,96.28],"20260908":[16732.0,8534.0,3214.0,4621.0,345.0,19,187.9,3667,99.27],"20260909":[18655.0,8492.0,3475.0,5398.0,1239.0,19,188.9,3662,101.69],"20260910":[19048.0,8461.0,3365.0,4892.0,2297.0,19,179.9,3662,108.26],"20260911":[17415.0,8513.0,2918.0,5586.0,325.0,21,186.9,3678,104.63],"20260912":[17532.0,8539.0,3128.0,4654.0,1137.0,21,182.9,3684,104.61],"20260913":[18346.0,8498.0,3289.0,4770.0,1771.0,21,182.9,3669,104.61],"20260914":[18105.0,8496.0,3326.0,3907.0,2357.0,21,182.9,3677,106.15],"20260915":[17126.0,8538.0,2852.0,4765.0,951.0,22,182.9,3659,108.34],"20260916":[17735.0,8499.0,2887.0,5068.0,1262.0,22,189.9,3670,105.42],"20260917":[17976.0,8523.0,2951.0,6090.0,396.0,22,179.9,3669,104.22],"20260918":[18428.0,9003.0,2818.0,5749.0,840.0,22,180.9,3663,98.48],"20260919":[16982.0,8580.0,3043.0,4117.0,1224.0,22,181.9,3652,99.29],"20260920":[17145.0,8804.0,3192.0,4571.0,556.0,22,181.9,3655,99.29],"20260921":[17367.0,9363.0,2964.0,2774.0,2252.0,22,181.9,3655,95.96],"20260922":[16935.0,9253.0,2785.0,2576.0,2303.0,22,178.9,3652,98.65],"20260923":[16733.0,8874.0,2895.0,2378.0,2546.0,22,182.9,3641,98.35],"20260924":[16849.0,8874.0,2855.0,2444.0,2660.0,3,186.9,3655,107.04],"20260925":[16740.0,8925.0,3004.0,3525.0,1266.0,3,187.9,3653,97.39],"20260926":[16763.0,8958.0,3044.0,3376.0,1365.0,3,180.9,3650,97.44],"20260927":[16119.0,8905.0,3031.0,2517.0,1655.0,3,180.9,3657,97.44],"20260928":[16027.0,8726.0,2875.0,3272.0,1154.0,3,180.9,3651,98.67],"20260929":[16245.0,8232.0,2826.0,5063.0,124.0,3,178.9,3650,95.67],"20260930":[17232.0,7717.0,2734.0,5406.0,1375.0,3,177.9,3656,97.92],"20261001":[17152.0,7423.0,2931.0,4782.0,2015.0,4,183.9,3648,102.66],"20261002":[17296.0,7357.0,2894.0,5908.0,1128.0,4,190.9,3621,102.7],"20261003":[16495.0,7389.0,2806.0,5436.0,859.0,4,186.9,3608,102.25],"20261004":[15571.0,7426.0,2897.0,3551.0,1697.0,4,186.9,3608,102.25],"20261005":[15680.0,7390.0,2844.0,3223.0,2223.0,4,186.9,3610,100.22],"20261006":[15778.0,7515.0,2930.0,4682.0,649.0,2,183.9,3616,101.08],"20261007":[16714.0,7517.0,2888.0,2997.0,3312.0,0,184.9,3612,101.02],"20261008":[16424.0,7503.0,2938.0,4227.0,1755.0,0,183.9,3607,103.69],"20261009":[16302.0,7529.0,2806.0,4332.0,1634.0,1,180.9,3608,104.43],"20261010":[15705.0,7527.0,2820.0,4397.0,960.0,1,180.9,3609,104.72],"20261011":[16317.0,7492.0,2832.0,3394.0,2598.0,2,180.9,3617,104.72],"20261012":[15593.0,7484.0,2955.0,4761.0,391.0,2,180.9,3621,106.8],"20261013":[16969.0,7476.0,2896.0,4036.0,2561.0,6,180.9,3619,106.22],"20261014":[16544.0,7455.0,2987.0,5244.0,849.0,7,177.9,3604,106.06],"20261015":[16555.0,7409.0,2905.0,5469.0,770.0,9,178.9,3617,105.79],"20261016":[16669.0,7487.0,2833.0,4151.0,2190.0,10,174.9,3613,109.61],"20261017":[17126.0,7495.0,2908.0,3705.0,3017.0,10,176.9,3607,109.86],"20261018":[16677.0,7478.0,2953.0,3571.0,2673.0,10,176.9,3611,109.86],"20261019":[16965.0,7498.0,3109.0,3090.0,3268.0,13,176.9,3611,109.41],"20261020":[15867.0,7507.0,2843.0,4893.0,624.0,14,174.9,3618,109.12],"20261021":[16584.0,7505.0,2969.0,4630.0,1480.0,13,170.9,3620,109.73],"20261022":[16016.0,7495.0,3069.0,5430.0,21.0,13,171.9,3614,112.85],"20261023":[15924.0,7499.0,3180.0,3846.0,1399.0,14,173.9,3620,111.42],"20261024":[16569.0,7489.0,2954.0,4739.0,1387.0,14,174.9,3617,111.7],"20261025":[15875.0,7499.0,2850.0,4158.0,1367.0,15,174.9,3624,111.7],"20261026":[16038.0,7481.0,2912.0,4146.0,1499.0,17,174.9,null,110.37],"20261027":[16449.0,7482.0,2964.0,4832.0,1147.0,5,174.9,null,109.74],"20261028":[16289.0,7492.0,2960.0,4173.0,1664.0,7,171.9,3618,110.44],"20261029":[16533.0,7496.0,2929.0,3897.0,2211.0,2,172.9,3614,111.4],"20261030":[16378.0,7366.0,2870.0,3561.0,2581.0,2,172.9,3599,112.33],"20261031":[15358.0,7488.0,3047.0,4568.0,245.0,2,177.9,3609,113.43],"20261101":[14705.0,6728.0,2912.0,4054.0,955.0,2,177.9,3609,113.43],"20261102":[14770.0,6673.0,3278.0,3859.0,950.0,2,177.9,3604,106.32],"20261103":[16071.0,6666.0,3095.0,4330.0,1979.0,3,177.9,3595,104.42],"20261104":[16067.0,6670.0,2958.0,2824.0,3615.0,4,167.9,3577,94.63],"20261105":[16864.0,6661.0,3060.0,3428.0,3715.0,6,159.9,3581,99.09],"20261106":[16136.0,6639.0,3775.0,4163.0,1309.0,9,160.9,3581,97.76],"20261107":[15837.0,6644.0,3839.0,3602.0,1752.0,8,161.9,3579,98.32],"20261108":[15215.0,6662.0,3914.0,3322.0,1252.0,9,161.9,3584,98.32],"20261109":[16061.0,6688.0,3960.0,1991.0,3422.0,9,161.9,3591,94.13],"20261110":[16322.0,6679.0,3861.0,3759.0,2023.0,0,156.9,null,92.06],"20261111":[15984.0,6688.0,3932.0,4254.0,1110.0,0,155.9,3587,92.45],"20261112":[15970.0,6693.0,3586.0,4319.0,1356.0,3,155.9,3590,95.49],"20261113":[17138.0,6698.0,4061.0,4614.0,1644.0,4,156.9,3589,96.08],"20261114":[17448.0,6708.0,4014.0,5608.0,1113.0,0,151.9,3590,95.84],"20261115":[17575.0,6702.0,4331.0,4685.0,1857.0,1,151.9,3593,95.84],"20261116":[16552.0,6709.0,3956.0,5343.0,501.0,2,151.9,3598,93.71],"20261117":[17679.0,6696.0,3667.0,4841.0,2475.0,2,147.9,3610,93.47],"20261118":[17532.0,6600.0,3922.0,4577.0,2433.0,1,146.9,3624,88.78],"20261119":[17776.0,6701.0,3853.0,4058.0,3164.0,2,146.9,3659,90.34],"20261120":[17798.0,6692.0,3656.0,3733.0,3716.0,3,146.9,3648,89.87],"20261121":[17433.0,6702.0,3970.0,4840.0,1921.0,3,147.9,3654,89.95],"20261122":[17216.0,6702.0,3919.0,3055.0,3539.0,2,147.9,3673,89.95],"20261123":[17424.0,6931.0,3699.0,3355.0,3437.0,2,147.9,3668,87.15],"20261124":[18103.0,7077.0,4072.0,4766.0,2178.0,3,143.9,3755,87.23],"20261125":[17600.0,6555.0,4240.0,5901.0,890.0,6,145.9,3809,89.68],"20261126":[18904.0,6670.0,4011.0,5332.0,2874.0,6,145.9,3808,91.47],"20261127":[19444.0,6699.0,4071.0,5216.0,3401.0,2,146.9,3780,90.79],"20261128":[17735.0,6705.0,3890.0,5533.0,1581.0,1,146.9,3734,90.84],"20261129":[17304.0,6709.0,4052.0,3887.0,2639.0,0,146.9,3719,90.75],"20261130":[17388.0,6716.0,4292.0,5258.0,1104.0,3,146.9,3680,88.59],"20261201":[17107.0,6705.0,3947.0,5729.0,696.0,3,146.9,3680,91.02],"20261202":[17628.0,6706.0,3794.0,6630.0,482.0,3,150.9,3645,93.45],"20261203":[19049.0,7070.0,4086.0,4854.0,3022.0,3,152.9,3642,90.25],"20261204":[17521.0,7484.0,3922.0,5520.0,593.0,4,149.9,3642,90.62],"20261205":[17996.0,7520.0,3824.0,3693.0,2957.0,6,147.9,3647,91.63],"20261206":[18321.0,7523.0,3509.0,5012.0,2277.0,6,147.9,3664,91.39],"20261207":[17545.0,7532.0,3254.0,2732.0,4027.0,7,147.9,3646,90.51],"20261208":[18741.0,7520.0,3877.0,4736.0,2607.0,12,146.9,3648,90.72],"20261209":[18741.0,7520.0,3877.0,4736.0,2607.0,10,146.9,3648,90.94],"20261210":[18771.0,7517.0,3823.0,5947.0,1483.0,2,149.9,3656,89.56],"20261211":[18636.0,7350.0,4217.0,6654.0,398.0,2,149.9,3656,83.79],"20261212":[18636.0,7350.0,4217.0,6654.0,398.0,4,149.9,3652,83.04],"20261213":[17939.0,7514.0,3700.0,2525.0,4108.0,3,143.9,3658,83.21],"20261214":[17496.0,7523.0,3943.0,4911.0,1051.0,3,143.9,3658,85.61],"20261215":[18921.0,7528.0,3887.0,4452.0,2986.0,2,143.9,3655,82.85],"20261216":[18753.0,7473.0,4359.0,6323.0,532.0,1,142.9,3682,84.99],"20261217":[19386.0,7526.0,4449.0,5848.0,1497.0,2,146.9,3780,87.51],"20261218":[18747.0,7528.0,4397.0,5006.0,1752.0,0,149.9,3875,88.12],"20261219":[18070.0,7526.0,4334.0,5190.0,949.0,0,149.9,3950,87.8],"20261220":[18535.0,7534.0,3697.0,3565.0,3724.0,0,148.9,3989,87.8],"20261221":[18366.0,6658.0,4121.0,4303.0,3269.0,1,148.9,3989,88.62],"20261222":[17328.0,6647.0,4536.0,5768.0,253.0,4,148.9,4002,91.2],"20261223":[17422.0,6826.0,3935.0,3150.0,3447.0,0,148.9,3946,88.3],"20261224":[16921.0,7289.0,3829.0,1276.0,4421.0,0,148.9,3889,88.22],"20261225":[16987.0,7445.0,4430.0,876.0,4154.0,0,145.9,3955,88.22],"20261226":[16803.0,7430.0,4078.0,968.0,4249.0,0,145.9,4024,87.94]}};
+const $=i=>document.getElementById(i);
+const esc=x=>String(x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),num=n=>Math.round(n).toLocaleString('en-CA');
+const when_=x=>{const m=/^(\d{4})-(\d\d)-(\d\d)/.exec(x||'');return m?new Date(+m[1],m[2]-1,+m[3]).toLocaleDateString('en-CA',{month:'short',day:'numeric'}).replace('.',''):''};
+function rowsFrom(d){const get=n=>d.results.find(r=>r.indicator===n)||{},v=n=>get(n).value,has=x=>x!=null,C={ok:'glow',warn:'warm',alert:'high'},out=[];
+const add=(name,src,date,big,small,c,s)=>out.push(has(big)?[name,src+(date?', '+date:''),big,small,c,s]:[name,src,'No reading','The source is not answering, so nothing is shown','mute',14]);
+const gen=v('Total Generation (MW)'),clean=has(gen)?Math.round((v('Nuclear Output (MW)')+v('Hydro Output (MW)')+v('Wind Output (MW)'))/gen*100):null,dem=get('Ontario Demand (MW)');
+if(has(dem.value)){const t=/T(\d\d):(\d\d)/.exec(dem.as_of||'');add('Power','IESO',when_(dem.data_date)+(t?` ${+t[1]%12||12}:${t[2]} ${+t[1]<12?'a.m.':'p.m.'} EST`:''),num(dem.value)+' MW','Ontario demand'+(has(clean)?`. Overnight supply was ${clean}% nuclear, hydro and wind`:''),'glow',5)}
+else add('Power','IESO, latest overnight hour','',has(gen)?num(gen)+' MW':null,`Ontario generation, ${clean}% from nuclear, hydro and wind`,'glow',5);
+const gas=get('Dawn Hub Gas Storage (Ontario)'),pct=/([\d.]+)% of/.exec(gas.notes||'');add('Gas','Enbridge Gas',when_(gas.data_date),has(gas.value)?(pct?Math.round(pct[1])+'% full':num(gas.value)+' PJ'):null,`${num(gas.value||0)} PJ stored at the Dawn hub`,C[gas.status],9);
+const w=get('Active Water Outages'),bo=v('Boil Water Advisories');add('Water','Toronto Water',when_(w.data_date),has(w.value)?`${w.value} outage${w.value===1?'':'s'}`:null,bo===0?'No boil water advisories':has(bo)?'Boil water advisory in effect':'Boil water status not available',bo>0?'high':C[w.status],7);
+const t=get('TTC Subway Service Status');add('Subway','TTC',when_(t.data_date),has(t.value)?['Normal','Disrupted','Major disruption'][t.value]:null,['No unplanned disruption reported','Delays, shuttle buses or a planned closure','A line or section is suspended'][t.value],C[t.status],4);
+const f=get('CN Freight Labour Risk');add('Freight rail','CN, checked',when_(f.data_date),has(f.value)?['No dispute','Labour dispute','Strike or lockout notice'][f.value]:null,f.display||'CN train crews','ok'===f.status?'glow':C[f.status],10);
+const vir=d.results.filter(r=>r.indicator.startsWith('Wastewater Signal')&&has(r.value)),mx=vir.length?Math.max(...vir.map(r=>r.value)):null,nm=vir.filter(r=>r.value===mx).map(r=>r.indicator.split('— ')[1].replace(' (SARS-CoV-2)','').replace('Influenza','influenza')),list=nm.length>1?nm.slice(0,-1).join(', ')+' and '+nm.at(-1):nm[0];
+add('Health','Public Health Agency of Canada',vir.length?'week of '+when_(vir[0].data_date):'',has(mx)?'Viruses '+(['not detected','low','moderate','high'][mx]||'high'):null,(list||'')+' in Toronto wastewater',mx>2?'high':mx>1?'warm':'glow',6);
+const o=get('Shelter Occupancy'),cap=v('Shelter System Capacity');add('Shelter','City of Toronto',when_(o.data_date),has(o.value)&&cap?Math.round(o.value/cap*100)+'% occupied':null,`${num(o.value||0)} of ${num(cap||0)} spaces`,o.value/cap>=.95?'high':o.value/cap>=.85?'warm':'glow',8);
+return out}
+function showNow(d,live){$('pipes').innerHTML=rowsFrom(d).map(p=>`<div class="pipe" style="--c:var(--${p[4]||'glow'});--s:${p[5]}s"><div><h3>${esc(p[0])}</h3><span class="src">${esc(p[1])}</span></div><i></i><div><b>${esc(p[2])}</b><span class="mute">${esc(p[3])}</span></div></div>`).join('');
+const at=new Date(d.run_timestamp),old=(Date.now()-at)/36e5,say=at.toLocaleString('en-CA',{timeZone:'America/Toronto',month:'long',day:'numeric',hour:'numeric',minute:'2-digit'});
+$('fresh').textContent=(live?'Collected ':'Live data could not be loaded. This is a saved copy from ')+say.replace(/\.$/,'')+(live&&old>13?`. That is ${Math.round(old)} hours ago, so treat it with care.`:'.');
+const T=d.totals;$('runs').innerHTML=[[T.ok,'normal','glow'],[T.warn,'on watch','warm'],[T.alert,'on alert','high'],[T.error,'withdrawn or source failed','ink'],[T.manual,'need a person to look them up','mute']].map(r=>`<div><b>${+r[0]||0}</b><span><u style="width:${(+r[0]||0)/Math.max(T.ok,T.warn,T.alert,T.error,T.manual,1)*100}%;background:var(--${r[2]})"></u>${r[1]}</span></div>`).join('');
+const g=d.results.find(r=>r.indicator==='Total Generation (MW)');if(g&&g.value)LIT=Math.min(.8,Math.max(.15,.22+.5*(g.value-14705)/(22614-14705)))}
+let LIT=.35; // share of lit windows, follows Ontario generation
+$('bl').innerHTML=[['Toronto','The flagship: energy, water, transit, health, finance, food and safety in one view.','data'],['WaterWatch','Where nine Canadian cities and New York get their water, and how much is in storage.','waterwatch'],['RailWatch','Freight rail across Canada.','rail'],['Refineries','From crude oil to the pump: capacity, closures and what Toronto pays.','fuel'],['Global supply','Early warning of energy, food and water shocks for vulnerable communities.','global'],['Prince Edward Island','Island energy, health and housing in the same framework.','pei']].map(b=>`<li><a href="https://${b[2]}.criticalto.ca"><h3>${b[0]}</h3><p>${b[1]}</p><span>Open</span></a></li>`).join('');
+// ---- the record
+let days=[],rows=[],V=[];
+const long=i=>new Date(days[i]).toLocaleDateString('en-CA',{month:'long',day:'numeric'});
+function showRecord(h){const k=Object.keys(h.days).sort();days=k.map(k=>+new Date(+k.slice(0,4),+k.slice(4,6)-1,+k.slice(6)));rows=k.map(q=>h.days[q]);
+const st=n=>{const c=h.fields.indexOf(n),a=rows.map(r=>r[c]),ok=a.filter(x=>x!=null),hi=Math.max(...ok),lo=Math.min(...ok);return{c,hi,lo,now:ok.at(-1),hd:long(a.indexOf(hi)),ld:long(a.indexOf(lo))}},n=x=>x.toLocaleString('en-CA');
+const p=st('Fuel Price — Toronto'),g=st('Gas Output (MW)'),w=st('Wind Output (MW)'),s=st('Shelter Occupancy');
+V=[['Pump price',p.c,'¢/L',`Pump prices peaked on ${p.hd}`,`Regular reached ${p.hi}¢ a litre in Toronto. The latest figure is ${p.now}¢.`,Math.floor(p.lo*.85/10)*10],
+['Gas-fired power',g.c,'MW',`Gas plants ran hardest on ${g.hd}`,`The overnight reading hit ${n(g.hi)} MW, against ${n(g.now)} MW in the latest one.`,0],
+['Wind power',w.c,'MW',`Wind swings from ${n(w.lo)} to ${n(w.hi)} MW`,`Those are the lowest and highest overnight readings, on ${w.ld} and ${w.hd}.`,0],
+['Shelter use',s.c,'people',`Shelter use peaked on ${s.hd}`,`${n(s.hi)} people that night, and ${n(s.now)} in the latest count.`,Math.floor(s.lo*.85/500)*500]];
+$('span').textContent=`One reading a day from CriticalTO's own archive, ${long(0)} to ${long(days.length-1)}, ${new Date(days.at(-1)).getFullYear()}. Gaps are days with no reading.`;
+$('pick').innerHTML=V.map((v,i)=>`<button id="p${i}">${v[0]}</button>`).join('');draw()}
+let cur=0;const svg=$('chart');
+function draw(){if(!V.length)return;const v=V[cur],W=svg.clientWidth,H=svg.clientHeight,pt=34,pb=30,vals=rows.map(r=>r[v[1]]),ok=vals.filter(x=>x!=null),hi=Math.max(...ok),lo=v[5];
+const x=d=>(d-days[0])/(days.at(-1)-days[0])*W,y=n=>pt+(1-(n-lo)/(hi-lo))*(H-pt-pb);
+let runs=[[]];vals.forEach((n,i)=>{if(n==null){if(runs.at(-1).length)runs.push([])}else runs.at(-1).push([x(days[i]),y(n)])});
+const line=runs.filter(r=>r.length).map(r=>'M'+r.map(p=>p.map(q=>q.toFixed(1)).join(' ')).join('L')),area=runs.filter(r=>r.length>1).map(r=>`M${r[0][0]} ${H-pb}L`+r.map(p=>p.map(q=>q.toFixed(1)).join(' ')).join('L')+`L${r.at(-1)[0]} ${H-pb}Z`);
+const im=vals.indexOf(hi),mx=x(days[im]),mo=[];for(let m=new Date(days[0]);+(m=new Date(m.getFullYear(),m.getMonth()+1,1))<days.at(-1)-2e8;)mo.push(+m);const every=Math.ceil(mo.length/(W<560?4:10));
+svg.innerHTML=`<path d="${area.join('')}" fill="#0f6f94"/><path d="${line.join('')}" fill="none" stroke="#07203c" stroke-width="2"/><circle cx="${mx}" cy="${y(hi)}" r="6" fill="#d8402a"/><text class="k" x="${Math.min(Math.max(mx,60),W-60)}" y="${y(hi)-13}" text-anchor="middle">${hi.toLocaleString()} ${v[2]}</text>`+mo.filter((m,i)=>i%every===0).map(m=>`<text x="${Math.min(x(m),W-26)}" y="${H-8}">${new Date(m).toLocaleDateString('en-CA',{month:'short'}).replace('.','')}</text>`).join('')+(lo?`<text x="${W}" y="${pt-20}" text-anchor="end">Scale starts at ${lo.toLocaleString()}</text>`:'');
+$('finding').textContent=v[3];$('say').textContent=v[4];[...$('pick').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===cur))}
+$('pick').onclick=e=>{const b=e.target.closest('button');if(b){cur=+b.id.slice(1);draw()}};
+const ro=new ResizeObserver(draw);ro.observe(svg);
+
+// ---- the living skyline
+const cv=$('sky'),g=cv.getContext('2d'),slider=$('t'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const localMin=d=>{const p=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Toronto',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(d),f=t=>+p.find(q=>q.type===t).value;return f('hour')*60+f('minute')};
+function sunAt(d){const r=Math.PI/180,n=(d-Date.UTC(d.getUTCFullYear(),0,0))/864e5,B=2*Math.PI*(n-81)/365,eot=9.87*Math.sin(2*B)-7.53*Math.cos(B)-1.5*Math.sin(B),dec=23.44*Math.sin(B)*r,h=((d.getUTCHours()*60+d.getUTCMinutes()+eot-79.38*4)/4-180)*r,la=43.64*r;
+return{alt:Math.asin(Math.sin(la)*Math.sin(dec)+Math.cos(la)*Math.cos(dec)*Math.cos(h))/r,am:Math.sin(h)<0}}
+const K=[[-16,[4,10,24],[13,34,66]],[-8,[9,24,56],[52,66,116]],[-3,[20,48,96],[226,132,96]],[2,[28,80,140],[246,190,146]],[12,[24,92,158],[158,204,230]],[60,[20,92,166],[136,196,232]]];
+const mix=(a,b,t)=>a.map((c,i)=>c+(b[i]-c)*t),rgb=(c,a=1)=>`rgba(${c.map(Math.round)},${a})`;
+const sky=a=>{if(a<=K[0][0])return[K[0][1],K[0][2]];for(let i=1;i<K.length;i++)if(a<=K[i][0]){const t=(a-K[i-1][0])/(K[i][0]-K[i-1][0]);return[mix(K[i-1][1],K[i][1],t),mix(K[i-1][2],K[i][2],t)]}return[K[5][1],K[5][2]]};
+let sd=11;const R=()=>(sd=sd*16807%2147483647)/2147483647;
+// buildings: x and width in metres from the tower, height in metres, depth layer, top shape
+const B=[];for(let x=-1500;x<2300;x+=48+R()*40)B.push([x,40+R()*34,50+R()*95+(x>150&&x<1250?70:0),0,0]);
+for(let x=-1300;x<-330;x+=66+R()*46)B.push([x,34+R()*16,95+R()*75,1,0]);
+[[95,52,178,1,1],[165,44,205,1,2],[222,40,160,1,0],[278,46,234,1,3],[336,42,202,1,3],[396,58,223,2,0],[462,60,298,2,0],[534,50,239,1,0],[596,54,275,2,4],[664,50,183,1,0],[722,56,261,2,5],[792,44,207,1,2],[850,48,170,2,1],[914,46,228,1,0],[980,44,190,2,0],[1040,48,150,1,3],[1105,44,176,2,0],[1170,50,128,1,0],[1240,46,155,2,2]].forEach(b=>B.push(b));
+for(let x=1310;x<2300;x+=70+R()*50)B.push([x,38+R()*20,70+R()*65,1,0]);
+B.sort((a,b)=>a[3]-b[3]);const WIN=B.map(()=>Array.from({length:260},R)),stars=Array.from({length:150},()=>[R(),R()*.6,R()]);
+let W,H,base,u,cx,when=new Date(),live=true,off=document.createElement('canvas');
+function scene(){const d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=off.width=W*d;cv.height=off.height=H*d;const c=off.getContext('2d');c.setTransform(d,0,0,d,0,0);g.setTransform(d,0,0,d,0,0);
+const ph=W<700;base=H*.765;u=(ph?H*.325:H*.615)/553;cx=W*(ph?.5:.56);
+const s=sunAt(when),[top,hor]=sky(s.alt),night=Math.max(0,Math.min(1,(4-s.alt)/10)),day=1-night;
+let q=c.createLinearGradient(0,0,0,base);q.addColorStop(0,rgb(top));q.addColorStop(.45,rgb(mix(top,hor,.28)));q.addColorStop(1,rgb(hor));c.fillStyle=q;c.fillRect(0,0,W,H);
+const low=Math.max(0,1-Math.abs(s.alt+1)/9);if(low){const sx=s.am?W*1.02:W*-.02;q=c.createRadialGradient(sx,base,0,sx,base,W*.62);q.addColorStop(0,`rgba(255,196,120,${.6*low})`);q.addColorStop(1,'rgba(255,150,110,0)');c.fillStyle=q;c.fillRect(0,0,W,base)}
+if(night>.5)stars.forEach(p=>{c.fillStyle=`rgba(225,238,255,${(night-.5)*1.5*p[2]})`;c.fillRect(p[0]*W,p[1]*base,p[2]>.9?2:1.2,p[2]>.9?2:1.2)});
+const body=[mix([112,152,184],[17,36,68],night),mix([66,104,140],[11,26,52],night),mix([38,72,106],[7,18,38],night)];
+const face=(x,y,w,h,L)=>{c.fillStyle=rgb(body[L]);c.fillRect(x,y,w,h);c.fillStyle=`rgba(255,255,255,${.1*day+.03})`;if(s.am)c.fillRect(x+w*.72,y,w*.28,h);else c.fillRect(x,y,w*.28,h)};
+B.forEach((b,i)=>{const x=cx+b[0]*u,w=b[1]*u,h=b[2]*u,y=base-h;if(x>W||x+w<0)return;face(x,y,w,h,b[3]);c.fillStyle=rgb(body[b[3]]);
+if(b[4]===1){c.beginPath();c.moveTo(x,y+1);c.lineTo(x+w,y+1);c.lineTo(x+w,y-w*.5);c.fill()}if(b[4]===2){c.fillRect(x+w*.25,y-14*u,w*.5,14*u+1)}if(b[4]===3){c.beginPath();c.ellipse(x+w/2,y+1,w/2,w*.22,0,Math.PI,0);c.fill()}
+if(b[4]===4){c.fillRect(x,y-10*u,w*.4,11*u)}if(b[4]===5){c.fillRect(x+w*.2,y-16*u,w*.6,17*u);c.fillRect(x+w*.48,y-52*u,Math.max(1.5,2.5*u),40*u)}
+const cw=Math.max(5,8.5*u),ch=Math.max(6,10*u),k=WIN[i];let n=0;for(let yy=y+ch*.7;yy<base-ch;yy+=ch)for(let xx=x+cw*.45;xx<x+w-cw*.6;xx+=cw){const r=k[n%260];n++;if(b[3]&&day>.3){c.fillStyle=`rgba(215,236,250,${.13*day})`;c.fillRect(xx,yy,cw*.56,ch*.42)}if(night>.05&&(r+n*.618)%1<LIT*(b[3]?1:.5)){c.fillStyle=`rgba(${r>.3?'255,206,132':'222,236,255'},${night*(b[3]?.5+r*.45:.35)})`;c.fillRect(xx,yy,cw*.56,ch*.48)}}});
+// Rogers Centre
+c.fillStyle=rgb(mix([226,234,240],[40,66,104],night));c.beginPath();c.moveTo(cx-285*u,base-34*u);c.bezierCurveTo(cx-270*u,base-108*u,cx-78*u,base-108*u,cx-62*u,base-34*u);c.fill();c.strokeStyle=rgb(mix([150,172,190],[70,104,150],night));c.lineWidth=1.2;for(const e of[.32,.62]){c.beginPath();c.moveTo(cx-(285-223*e)*u,base-34*u);c.quadraticCurveTo(cx-(272-190*e)*u,base-75*u,cx-(245-150*e)*u,base-84*u);c.stroke()}
+c.fillStyle=rgb(body[2]);c.fillRect(cx-290*u,base-36*u,234*u,36*u);
+// CN Tower
+const T=(a,h)=>[cx+a*u,base-h*u],poly=(pts,f)=>{c.fillStyle=f;c.beginPath();pts.forEach((p,i)=>c[i?'lineTo':'moveTo'](...T(...p)));c.fill()};
+const con=mix([206,216,224],[52,82,124],night),sh=mix([130,152,172],[26,48,84],night);
+poly([[-33,0],[-13,110],[-7,335],[7,335],[13,110],[33,0]],rgb(con));poly(s.am?[[-33,0],[-13,110],[-7,335],[-1,335],[-4,110],[-9,0]]:[[33,0],[13,110],[7,335],[1,335],[4,110],[9,0]],rgb(sh));
+poly([[-9,330],[-21,342],[-22,351],[-17,358],[-10,366],[10,366],[17,358],[22,351],[21,342],[9,330]],rgb(mix(con,sh,.3)));poly([[-21,345],[-22,351],[22,351],[21,345]],rgb(mix([38,62,88],[255,214,146],night)));
+poly([[-5,366],[-4,447],[4,447],[5,366]],rgb(con));poly([[-8,444],[-8,454],[8,454],[8,444]],rgb(sh));poly([[-3,454],[-1.2,553],[1.2,553],[3,454]],rgb(con));
+if(night>.2){q=c.createLinearGradient(0,base-335*u,0,base);q.addColorStop(0,`rgba(85,224,238,${.85*night})`);q.addColorStop(1,`rgba(85,224,238,${.12*night})`);c.fillStyle=q;c.fillRect(cx-1.6*Math.max(u,.7),base-333*u,3.2*Math.max(u,.7),333*u);c.fillStyle=`rgba(255,96,84,${night})`;c.beginPath();c.arc(cx,base-552*u,3,0,7);c.fill()}
+// shore trees and seawall
+c.fillStyle=rgb(mix([44,84,82],[6,20,34],night));for(let x=-10,i=0;x<W+20;x+=9,i++){const r=WIN[i%40][i%260];c.beginPath();c.arc(x,base-3,5+r*8*Math.max(u,.6),0,7);c.fill()}c.fillStyle=rgb(mix([148,164,172],[30,52,84],night));c.fillRect(0,base-3,W,4);
+paint(0)}
+function paint(t){const s=sunAt(when),[top,hor]=sky(s.alt),lh=H-base,d=off.width/W;g.drawImage(off,0,0,off.width,base*d,0,0,W,base);
+// lake: the skyline mirrored in slices, shifted by the wind
+const st=4;for(let y=0;y<lh;y+=st){const f=y/lh,sy=base-y*1.7-st*1.7,a=Math.sin(y*.32+t*1.7)*(1+f*9)+Math.sin(y*.11-t)*(f*6);g.drawImage(off,0,Math.max(0,sy)*d,off.width,st*1.7*d,a-14,base+y,W+28,st+.6)}
+let q=g.createLinearGradient(0,base,0,H);q.addColorStop(0,rgb(mix(top,hor,.3),.42));q.addColorStop(.55,rgb(mix(top,[8,34,70],.6),.84));q.addColorStop(1,'#0b2a50');g.fillStyle=q;g.fillRect(0,base,W,lh+1);
+g.strokeStyle=rgb(mix(hor,[255,255,255],.35),.34);g.lineWidth=1.2;g.beginPath();for(let i=0;i<46;i++){const k=stars[i],y=base+6+k[2]*lh*.6,l=14+k[0]*60,x=(k[0]*W+t*(6+k[1]*16)+i*97)%(W+80)-40;g.moveTo(x,y);g.lineTo(x+l,y)}g.stroke()}
+const fmt=m=>new Date(2026,0,1,0,m).toLocaleTimeString('en-CA',{hour:'numeric',minute:'2-digit'});
+function set(){const n=new Date(),nm=localMin(n);if(live)slider.value=nm;when=new Date(+n+(slider.value-nm)*6e4);const s=sunAt(when);$('clock').textContent=fmt(+slider.value);
+$('sun').textContent=(live?'The sky over Toronto at this minute':s.alt>0?'Daylight':s.alt>-6?'Twilight':'Night')+(s.alt>0?`, sun ${Math.max(1,Math.round(s.alt))}° up.`:', sun below the horizon.')+' Drag to move through the day.';scene()}
+slider.oninput=()=>{live=false;set()};$('nowb').onclick=()=>{live=true;set()};setInterval(()=>live&&set(),6e4);
+showNow(SNAP,false);showRecord(HIST);
+const rs=new ResizeObserver(()=>set());rs.observe(cv);
+async function load(){const j=async f=>{const r=await fetch(BASE+f+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error(r.status);return r.json()};
+try{const d=await j('tii_data_latest.json');if(d.results&&d.totals){showNow(d,true);set()}}catch(e){}
+try{const h=await j('tii_history.json');if(h.fields&&h.days)showRecord(h)}catch(e){}}
+load();setInterval(load,18e5);
+if(!still){let last=0,vis=true;const io=new IntersectionObserver(e=>vis=e[0].isIntersecting);io.observe(cv);const f=t=>{if(vis&&W&&t-last>50){last=t;paint(t/1000)}requestAnimationFrame(f)};requestAnimationFrame(f)}
 }
-</script>
-</body>
-</html>
+</script></body></html>
