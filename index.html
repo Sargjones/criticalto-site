@@ -14,7 +14,7 @@
 body{margin:0;background:var(--deep);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Jost,Futura,system-ui,sans-serif;font-weight:500;line-height:1.05;margin:0;letter-spacing:-.015em;text-wrap:balance}
 h2{font-size:clamp(32px,4.2vw,52px);max-width:20ch}p{margin:0;max-width:62ch}a{color:inherit}
-.w{max-width:1240px;margin:auto;padding-inline:max(5vw,18px)}.band{padding-block:clamp(64px,9vw,128px)}.mute{color:var(--mute)}
+.w{max-width:1240px;margin:auto;padding-inline:clamp(18px,5vw,62px)}.band{padding-block:clamp(64px,9vw,128px)}.mute{color:var(--mute)}
 :focus-visible{outline:3px solid var(--glow);outline-offset:4px;border-radius:4px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
@@ -51,7 +51,7 @@ button{font:600 16px Figtree,sans-serif;min-height:44px;padding:0 20px;border-ra
 .route{grid-column:1/-1;position:relative;z-index:1;display:flex;gap:12px 24px;align-items:center;justify-content:space-between;padding-bottom:26px}.route p{min-height:3.1em;max-width:64ch;color:#dbe8f6;text-shadow:0 0 10px #050d1c}
 @media(max-width:999px){.orb .w{display:block;min-height:0}.orb .say{padding:14px 0 0}.orb h1{max-width:11ch}.orb .lede{max-width:34ch}.gap{height:min(96vw,560px)}#globe{z-index:0}.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.route{padding-top:18px;align-items:start}}
 @media(max-width:560px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.cards b{font-size:20px}.cards button{padding:10px 13px}.route p{min-height:6.2em}}
-.route button{flex:none}@media(min-width:1000px){.gap{display:none}}
+.route button{flex:none}@media(min-width:1000px){.gap{display:none}.orb .w{--out:clamp(0px,max(50vw - 590px,5vw - 32px),170px)}.cards{transform:translateX(var(--out))}.orb header,.orb .route{margin-right:calc(-1*var(--out))}}
 @media(min-width:640px) and (max-width:999px){.orb .w{display:grid;grid-template:auto auto auto auto/minmax(0,1fr) 208px;column-gap:20px}.orb .say,.orb .route{grid-column:1/-1}.orb h1{max-width:none;font-size:clamp(40px,6.4vw,58px)}.orb .lede{max-width:none}.gap{height:auto;min-height:min(58vw,520px);margin-top:14px}.cards{grid-template-columns:minmax(0,1fr);margin-top:14px}.cards b{font-size:20px}.cards button{padding:9px 14px 10px}}
 .hero.city{height:clamp(560px,82svh,780px)}.hero.city::before{content:"";position:absolute;inset:0 0 auto;height:34%;background:linear-gradient(#050d1c,#050d1c00);z-index:1;pointer-events:none}.hero.city .w{z-index:2}.hero.city h2{padding-top:clamp(40px,7vh,84px);max-width:12ch}
 </style>
@@ -267,7 +267,9 @@ function setHold(h){hold=h;$('hold').textContent=h?'Play':'Pause';$('hold').setA
 $('cards').onclick=e=>{const b=e.target.closest('button');if(b){setHold(true);pick(+b.id.slice(1))}};$('hold').onclick=()=>setHold(!hold);
 gc.onpointerdown=e=>{fly=null;drag=[e.clientX,e.clientY,cam[0],cam[1]];gc.setPointerCapture(e.pointerId);setHold(true)};gc.onpointermove=e=>{if(!drag)return;const k=.2/cam[2];cam[0]=drag[2]-(e.clientX-drag[0])*k/Math.max(.3,Math.cos(cam[1]*rad));cam[1]=Math.max(-75,Math.min(80,drag[3]+(e.clientY-drag[1])*k));if(still)globe(0)};gc.onpointerup=gc.onpointercancel=()=>drag=null;
 function globe(t){if(!gW)return;const c=x2,wide=innerWidth>=1000,gap=document.querySelector('.gap'),z=cam[2];
-let cx=gW*.565,cy=gH*.5,R=Math.min(gH*.405,gW*.285);if(!wide){const a=gc.getBoundingClientRect(),b=gap.getBoundingClientRect();cx=b.left-a.left+b.width/2;cy=b.top-a.top+b.height/2;R=Math.min(b.height*.47,b.width*.5)}
+let cx=gW*.565,cy=gH*.5,R=Math.min(gH*.405,gW*.285);
+if(wide){const g0=gc.getBoundingClientRect().left,h=document.querySelector('.orb h1').getBoundingClientRect(),l=h.left-g0+Math.min(h.width,h.height*1.02),k=$('cards').getBoundingClientRect().left-g0;cx=l+(k-l)*.5;R=Math.min(gH*.405,(k-l)*.62)}
+if(!wide){const a=gc.getBoundingClientRect(),b=gap.getBoundingClientRect();cx=b.left-a.left+b.width/2;cy=b.top-a.top+b.height/2;R=Math.min(b.height*.47,b.width*.5)}
 c.clearRect(0,0,gW,gH);
 c.fillStyle='rgba(205,228,250,.5)';for(const p of stars){const k=p[2]>.88?1.8:1;c.globalAlpha=.25+p[2]*.6;c.fillRect(p[0]*gW,p[1]/.6*gH,k,k)}c.globalAlpha=1;
 // a perspective camera at distance d from the ground, tipped back a little when it is close
