@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About CriticalTO</title>
+<meta name="description" content="Who runs CriticalTO, where its figures come from, what the colours mean, and what it records about visitors.">
+<meta property="og:title" content="About CriticalTO"><meta property="og:description" content="Who runs CriticalTO, where its figures come from, what the colours mean, and what it records about visitors."><meta property="og:type" content="website">
+<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Figtree:wght@400;500;600&display=swap">
+<style>
+/* Everything is sized in rem. The root grows on windows wider than about 1440px, so pages fill the same share of any screen. */
+html{font-size:max(100%,min(1.11vw,2.6vh))}
+/* Lake Ontario at night: one palette in both themes */
+:root{color-scheme:dark;--deep:#061021;--lake:#0b2040;--line:#24466f;--ink:#f1f7fd;--mute:#a9bdd6;--glow:#55e0ee;--warm:#ffc773;--high:#ff8d7a}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:1.25rem}
+body{margin:0;background:var(--deep);color:var(--ink);font:1.0625rem/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Jost,Futura,system-ui,sans-serif;font-weight:500;line-height:1.08;margin:0;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(2.5rem,calc(5*var(--vw,1vw)),4.25rem)}h2{font-size:clamp(1.875rem,calc(3.8*var(--vw,1vw)),2.875rem);max-width:22ch}h3{font-size:1.4375rem}p{margin:0;max-width:64ch}a{color:inherit;text-underline-offset:.2em}
+.w{max-width:max(77.5rem,86vw);margin:auto;padding-inline:clamp(1.125rem,5vw,3.875rem)}.band{padding-block:clamp(3.5rem,7vw,6.5rem)}.mute{color:var(--mute)}
+:focus-visible{outline:0.1875rem solid var(--glow);outline-offset:0.25rem;border-radius:0.25rem}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{display:flex;align-items:center;gap:0.5rem 1.75rem;padding-block:1.375rem;flex-wrap:wrap}.mark{font:600 1.5625rem Jost,sans-serif;text-decoration:none;margin-right:auto}
+header nav{display:flex;gap:0.25rem 1.625rem}header nav a{text-decoration:none;font-weight:500;padding:0.625rem 0}header nav a:hover,header nav [aria-current]{text-decoration:underline;text-underline-offset:.35em}
+@media(max-width:640px){header{gap:0.5rem 0.75rem}header nav{gap:0.25rem 0.9375rem;font-size:0.9375rem}header nav .x{display:none}}
+</style><script>/* Text grows with the window. Safari ignores page zoom for window-based text sizes, so the size is set here in pixels. */
+(function(){var e=document.documentElement,b;function f(){var r=Math.min(innerWidth*.0111,innerHeight*.026);e.style.setProperty('--vw',innerWidth/100+'px');e.style.fontSize=r>b?r+'px':''}e.style.fontSize='100%';b=parseFloat(getComputedStyle(e).fontSize);f();addEventListener('resize',f)})()</script>
+<!-- Visitor counts by Umami: no cookies, no names. Open any page with ?skipme on the end to leave your own visits out in that browser. -->
+<script>(function(){try{if(location.search==='?skipme')localStorage.setItem('umami.disabled','1')}catch(e){}var n=0,s=[30,120,300],w=['30 seconds','2 minutes','5 minutes'],i=setInterval(function(){if(document.hidden)return;if(++n<s[0])return;try{if(window.umami)umami.track('Stayed '+w[0])}catch(e){}s.shift();w.shift();if(!s.length)clearInterval(i)},1000)})()</script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="f42c6a1b-89e3-4489-b12a-da4cd3e1e7be" data-domains="criticalto.ca,www.criticalto.ca,data.criticalto.ca,water.criticalto.ca,waterwatch.criticalto.ca,rail.criticalto.ca,fuel.criticalto.ca,global.criticalto.ca,pei.criticalto.ca"></script>
+</head><body>
+<style>
+.atop{background:radial-gradient(80% 80% at 34% 52%,#0d2c56,#081a36 55%,#050d1c)}.atop h1{max-width:18ch;margin-top:clamp(1rem,3vw,2.25rem)}.atop .lede{margin-top:1.25rem;font-size:1.25rem;color:#cfe0f2;max-width:56ch;padding-bottom:clamp(3rem,6vw,5rem)}
+.rows{display:grid;gap:clamp(2.25rem,4vw,3.5rem)}.rows>section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:.875rem 3rem;border-top:1px solid var(--line);padding-top:1.75rem}.rows h2{font-size:clamp(1.5rem,calc(2.4*var(--vw,1vw)),2rem)}.rows p+p,.rows p+ul,.rows ul+p{margin-top:1rem}
+.rows ul{list-style:none;padding:0;margin:0;display:grid;gap:.875rem}.rows li b{font-weight:600}.rows li i{display:inline-block;width:.75rem;height:.75rem;border-radius:50%;margin-right:.625rem}.bd li{display:grid;grid-template-columns:minmax(0,11rem) minmax(0,1fr);gap:0 1.25rem}.bd span{color:var(--mute)}
+footer{border-top:1px solid var(--line);padding-block:1.75rem 2.75rem;font-size:.9375rem;color:var(--mute)}footer p{max-width:90ch}
+@media(max-width:760px){.rows>section,.bd li{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="atop"><div class="w"><header><a class="mark" href="/">CriticalTO</a><nav aria-label="Main"><a href="/#now">Right now</a><a href="/#sectors" class="x">Sectors</a><a href="/risk.html">Risk</a><a href="/brief-2026-12-28.html">Brief</a><a href="https://data.criticalto.ca/follow.html">Follow</a><a href="/#boards" class="x">Boards</a><a href="/about.html" class="x" aria-current="page">About</a></nav></header><h1>Run by someone who has worked inside these systems</h1><p class="lede">CriticalTO follows the systems a city depends on, shows how trouble in one reaches the others, and says where every figure comes from.</p></div></div>
+<main class="band"><div class="w rows">
+<section><h2>Who runs it</h2><div><p>CriticalTO is run by an infrastructure protection specialist with a master’s degree in infrastructure protection and international security, and years in facilities, emergency preparedness and disaster response.</p><p>It is independent. It is not affiliated with the City of Toronto, the TTC, Toronto Hydro or any government.</p></div></section>
+<section><h2>Where the figures come from</h2><div><p>We use governments, utilities and international agencies first, and news reports for events. Each figure links to its source or names it, and carries its own date, because each source updates on its own schedule.</p><p>When a source cannot be read, we say so. We do not show a missing figure as normal.</p></div></section>
+<section><h2>What the colours mean</h2><div><ul><li><i style="background:var(--glow)"></i><b>Blue:</b> nothing unusual reported.</li><li><i style="background:var(--warm)"></i><b>Yellow:</b> worth watching.</li><li><i style="background:var(--high)"></i><b>Red:</b> serious now.</li></ul><p>Some boards use green in place of blue. Colours are our own judgment from public figures, not official alerts.</p></div></section>
+<section><h2>The boards</h2><div><ul class="bd"><li><a href="https://data.criticalto.ca/">Toronto</a><span>Power, water, transit, health, food and fuel in the city, checked every six hours.</span></li><li><a href="https://water.criticalto.ca/">WaterWatch</a><span>Drinking water in Toronto and other cities.</span></li><li><a href="https://rail.criticalto.ca/">RailWatch</a><span>Freight rail, labour disputes and incidents.</span></li><li><a href="https://fuel.criticalto.ca/">Refineries</a><span>Where fuel is made, and what else depends on it.</span></li><li><a href="https://global.criticalto.ca/">CSI-Global</a><span>What a crisis far away could mean for small places.</span></li><li><a href="https://pei.criticalto.ca/">Prince Edward Island</a><span>The bridge, the grid, hospitals and housing on the Island.</span></li></ul></div></section>
+<section><h2>What we record about visitors</h2><div><p>We count visits with <a href="https://umami.is/">Umami</a>. It uses no cookies and does not record names. We see which pages are read, for how long, the kind of device, and the visitor’s country and city.</p></div></section>
+<section><h2>Corrections and questions</h2><div><p>If something looks wrong, please tell us: <a href="mailto:info@criticalto.ca">info@criticalto.ca</a>.</p><p>Do not use this site for decisions about personal safety. In an emergency, call 911.</p></div></section>
+</div></main>
+<footer><div class="w"><p>CriticalTO is independent and is not affiliated with the City of Toronto or any government. Do not use it for decisions about personal safety. In an emergency, call 911. Corrections: <a href="mailto:info@criticalto.ca">info@criticalto.ca</a></p></div></footer></body></html>
